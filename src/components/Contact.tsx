@@ -4,6 +4,7 @@ import { useClock } from '../hooks/useClock'
 import { Button } from './Button'
 import { RollText } from './RollText'
 import { SectionMeta } from './SectionMeta'
+import { WaMark } from './WaMark'
 import styles from './Contact.module.css'
 
 const WA_NUMBER = contact.whatsapp.replace('https://wa.me/', '')
@@ -92,7 +93,7 @@ export function Contact() {
           <span className={styles.titleLight}>{contact.title[0].text}</span>
           {' '}
           <span className={styles.pill} aria-hidden="true">
-            <span className={styles.pillBody}>和</span>
+            <span className={styles.pillBody}><WaMark size="1em" /></span>
           </span>
           <br />
           <span className={styles.titleHeavy}>{contact.title[1].text}</span>

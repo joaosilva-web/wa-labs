@@ -2,6 +2,7 @@ import { useRef, type CSSProperties } from 'react'
 import { links } from '../data/content'
 import { Button } from '../components/Button'
 import { SpiralBackground } from '../components/SpiralBackground'
+import { WaMark } from '../components/WaMark'
 import styles from './LinksPage.module.css'
 
 export function LinksPage() {
@@ -12,14 +13,18 @@ export function LinksPage() {
     <main ref={pageRef} className={styles.page}>
       <SpiralBackground trackRef={pageRef} />
 
-      {/* marca d'água 和 */}
-      <span className={styles.watermark} aria-hidden="true">和</span>
+      {/* marca d'água — usa font-size do .watermark como referência de tamanho */}
+      <span className={styles.watermark} aria-hidden="true">
+        <WaMark size="1em" />
+      </span>
 
       <div className={styles.card}>
         {/* ── Cabeçalho ── */}
         <header className={styles.header}>
           <div className={styles.logoWrap} style={{ '--delay': '0' } as CSSProperties}>
-            <span className={styles.mark} aria-hidden="true" data-links-logo="">和</span>
+            <span className={styles.mark} aria-hidden="true" data-links-logo="">
+              <WaMark size="1em" />
+            </span>
           </div>
 
           <p className={styles.studio} style={{ '--delay': '1' } as CSSProperties}>

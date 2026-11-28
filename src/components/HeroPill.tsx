@@ -1,4 +1,5 @@
 import type { ReelItem } from '../data/content'
+import { WaMark } from './WaMark'
 import styles from './HeroPill.module.css'
 
 const isVideo = (src: string) => /\.mp4($|\?)/i.test(src)
@@ -13,7 +14,7 @@ export function Slide({ item, index }: { item: ReelItem; index: number }) {
   }
 
   if (!item.label) {
-    return <span className={styles.kanji}>和</span>
+    return <WaMark className={styles.kanji} />
   }
 
   // Placeholder de projeto: gradiente da paleta + rótulo mono
@@ -32,7 +33,7 @@ export function HeroPill({ className = '' }: { className?: string }) {
   return (
     <span className={`${styles.pill} ${className}`} aria-hidden="true">
       <span className={styles.body} data-pill-body="">
-        <span className={styles.kanji}>和</span>
+        <WaMark className={styles.kanji} />
       </span>
     </span>
   )

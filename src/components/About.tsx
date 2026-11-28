@@ -7,6 +7,7 @@ import { useViewProgress } from '../hooks/useViewProgress'
 import { KanjiStrokes, type KanjiStrokesHandle } from './KanjiStrokes'
 import { CardLens, type CardLensHandle } from './CardLens'
 import { SectionMeta } from './SectionMeta'
+import { WaMark } from './WaMark'
 import styles from './About.module.css'
 
 /* ---------------------------------------------------------------
@@ -266,7 +267,7 @@ export function About() {
               {photoFailed ? (
                 /* Fallback: 和 kanji sobre fundo verde (só se a foto não carregar) */
                 <div className={styles.photoFallback} aria-hidden="true">
-                  和
+                  <WaMark size="1em" />
                 </div>
               ) : (
                 <img

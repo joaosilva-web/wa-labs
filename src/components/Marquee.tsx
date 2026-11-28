@@ -1,12 +1,13 @@
-import { Fragment, useRef } from 'react'
+import { Fragment, type ReactNode, useRef } from 'react'
 import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery'
 import { useMarqueeScroll } from '../hooks/useMarqueeScroll'
+import { WaMark } from './WaMark'
 import styles from './Marquee.module.css'
 
 type Props = {
   items: readonly string[]
   /** Separador entre os itens (peso leve). */
-  separator?: string
+  separator?: ReactNode
   /** Frase lida por leitores de tela no lugar da faixa. */
   label: string
 }
@@ -15,7 +16,7 @@ type Props = {
  * Faixa infinita: duas cópias idênticas e um translateX de 0 → -50% em loop (emenda sem salto).
  * O scroll acelera e inverte o sentido (useMarqueeScroll). A faixa é decorativa.
  */
-export function Marquee({ items, separator = '和', label }: Props) {
+export function Marquee({ items, separator = <WaMark weight={5} />, label }: Props) {
   const trackRef = useRef<HTMLDivElement>(null)
   const reduced = useMediaQuery(REDUCED_MOTION)
   useMarqueeScroll(trackRef, { enabled: !reduced })
