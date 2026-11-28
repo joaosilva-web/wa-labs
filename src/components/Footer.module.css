@@ -172,5 +172,14 @@
     padding-inline: 25vw;
     font-size: calc(50vw / 5.5); /* 50vw = 100vw - 2×25vw; JS sobrepõe com valor exato */
   }
+
+  /* data-reveal usa IntersectionObserver com rootMargin -8% no fundo (~68px).
+     Com a fonte menor, a altura da marca (~40px) não alcança essa zona —
+     o IO nunca dispara e a marca fica opacity:0. Torna visível diretamente
+     no mobile, sem depender do IO. Desktop não é afetado. */
+  .brand[data-reveal]:not([data-revealed]) {
+    opacity: 1;
+    translate: 0 0;
+  }
 }
 
