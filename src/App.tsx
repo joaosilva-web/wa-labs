@@ -1,6 +1,7 @@
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Faq } from './components/Faq'
+import { Portfolio } from './components/Portfolio'
 import { FloatingWhatsApp } from './components/FloatingWhatsApp'
 import { Cursor } from './components/Cursor'
 import { Footer } from './components/Footer'
@@ -29,6 +30,7 @@ function Site() {
         <Process />
         <About />
         <Faq />
+        <Portfolio />
         <Contact />
       </main>
       <Footer />
