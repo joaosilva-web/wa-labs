@@ -1,12 +1,12 @@
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLoader } from '../context/LoaderContext'
 import { hero, heroReel, type TitleSegment } from '../data/content'
 import { useClock } from '../hooks/useClock'
 import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery'
-import { useProximityWeight } from '../hooks/useProximityWeight'
 import { useReel } from '../hooks/useReel'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 import { Button } from './Button'
+import FoldText from './FoldText'
 import { HeroLayer } from './HeroLayer'
 import { HeroPill } from './HeroPill'
 import { SpiralBackground } from './SpiralBackground'
@@ -17,31 +17,6 @@ const alignClass = {
   indent: styles.alignIndent,
   end: styles.alignEnd,
 } as const
-
-/** Texto leve quebrado em letras (pro peso por proximidade), com um wrapper nowrap por palavra. */
-function SplitLetters({ text, dot }: { text: string; dot?: number }) {
-  let offset = 0
-  return text.split(' ').map((word, w) => {
-    const start = offset
-    offset += word.length + 1
-    return (
-      <Fragment key={w}>
-        {w > 0 && ' '}
-        <span className={styles.word}>
-          {[...word].map((char, c) => (
-            <span
-              key={c}
-              data-proximity=""
-              className={start + c === dot ? `${styles.letter} ${styles.dot}` : styles.letter}
-            >
-              {char}
-            </span>
-          ))}
-        </span>
-      </Fragment>
-    )
-  })
-}
 
 function Segment({ segment, reelIndex }: { segment: TitleSegment; reelIndex: number }) {
   if ('pill' in segment) {
@@ -60,7 +35,27 @@ function Segment({ segment, reelIndex }: { segment: TitleSegment; reelIndex: num
   }
 
   if (segment.weight === 'heavy') return <span className={styles.heavy}>{segment.text}</span>
-  return <SplitLetters text={segment.text} dot={segment.dot} />
+  return (
+    <FoldText
+      text={segment.text}
+      foldStyle="paper"
+      splitBy="char"
+      hinge="top"
+      trigger="mount"
+      foldAngle={92}
+      duration={0.65}
+      stagger={0.045}
+      staggerFrom="start"
+      ease="power3.out"
+      hoverRefold
+      refoldRadius={140}
+      refoldAngle={45}
+      perspective={700}
+      creaseShading={0.55}
+      fontSize="inherit"
+      fontWeight={200}
+    />
+  )
 }
 
 /** Mapeia p num trecho [a, b] → 0..1 */
@@ -88,7 +83,6 @@ export function Hero() {
   // Nada se move atrás do preloader: reel, peso e espiral começam quando ele termina
   const { isDone } = useLoader()
   const reelIndex = useReel(heroReel.length, 1200, scrolled || !isDone)
-  useProximityWeight(stickyRef, { active: !scrolled && isDone })
 
   /** Mede a pílula visível "em repouso" (sem o translate da linha) relativa ao sticky. */
   const measurePill = useCallback(() => {
