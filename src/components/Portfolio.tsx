@@ -47,18 +47,17 @@ export function Portfolio() {
 
         <ol className={styles.list}>
           {portfolioProjects.map((project, i) => (
-            <li
-              key={project.title}
-              className={styles.item}
-              data-reveal="up"
-              style={{ '--reveal-delay': `${i * 120}ms` } as CSSProperties}
-            >
+            <li key={project.title} className={styles.item}>
               <article
                 className={styles.card}
                 style={{ '--palette-accent': project.palette[0]?.hex } as CSSProperties}
               >
-                {/* ── Capa ── */}
-                <div className={styles.cover}>
+                {/* ── Capa — revela da esquerda ── */}
+                <div
+                  className={styles.cover}
+                  data-reveal="left"
+                  style={{ '--reveal-delay': `${i * 60}ms` } as CSSProperties}
+                >
                   {project.image ? (
                     <img
                       src={project.image}
@@ -74,8 +73,12 @@ export function Portfolio() {
 
                 {/* ── Conteúdo ── */}
                 <div className={styles.cardInner}>
-                  {/* Cabeçalho: kanji + título + meta */}
-                  <div className={styles.cardHead}>
+                  {/* Cabeçalho: revela da direita */}
+                  <div
+                    className={styles.cardHead}
+                    data-reveal="right"
+                    style={{ '--reveal-delay': `${i * 60 + 80}ms`, '--reveal-dist': '32px' } as CSSProperties}
+                  >
                     <div className={styles.kanjiCol} aria-hidden="true">
                       <span className={styles.kanji}>{project.kanji}</span>
                       <span className={styles.reading}>
@@ -111,10 +114,20 @@ export function Portfolio() {
                   </div>
 
                   {/* Descrição */}
-                  <p className={styles.description}>{project.description}</p>
+                  <p
+                    className={styles.description}
+                    data-reveal="up"
+                    style={{ '--reveal-delay': `${i * 60 + 160}ms`, '--reveal-dist': '20px' } as CSSProperties}
+                  >
+                    {project.description}
+                  </p>
 
                   {/* Paleta · Tipografia · Escopo */}
-                  <div className={styles.details}>
+                  <div
+                    className={styles.details}
+                    data-reveal="up"
+                    style={{ '--reveal-delay': `${i * 60 + 240}ms`, '--reveal-dist': '20px' } as CSSProperties}
+                  >
                     {/* Paleta */}
                     <div className={styles.detailBlock}>
                       <span className={styles.detailLabel}>Paleta</span>
@@ -162,7 +175,11 @@ export function Portfolio() {
 
                   {/* Lighthouse */}
                   {project.lighthouse && (
-                    <div className={styles.lighthouseWrap}>
+                    <div
+                      className={styles.lighthouseWrap}
+                      data-reveal="up"
+                      style={{ '--reveal-delay': `${i * 60 + 320}ms`, '--reveal-dist': '20px' } as CSSProperties}
+                    >
                       <span className={styles.lighthouseLabel}>Lighthouse</span>
                       <div className={styles.scores}>
                         {lighthouseKeys.map(({ key, label }, ri) => {
