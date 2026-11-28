@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import { contact, nav, sections, type SectionId } from '../data/content'
 import { scrollToTop as lenisScrollToTop } from '../lenis'
 import FoldText from './FoldText'
@@ -9,7 +9,44 @@ import styles from './Footer.module.css'
 const pad = (n: number) => String(n).padStart(2, '0')
 
 export function Footer() {
+  const brandRef = useRef<HTMLDivElement>(null)
+  const [brandFontSize, setBrandFontSize] = useState('inherit')
   const year = new Date().getFullYear()
+
+  // Ajusta o font-size da marca pra preencher exatamente a largura disponível.
+  // Mede o .fold-text a 100px e faz a proporção — sem precisar de chars individuais.
+  useEffect(() => {
+    const brand = brandRef.current
+    if (!brand) return
+
+    let lastWidth = 0
+
+    const fit = (force = false) => {
+      const foldText = brand.querySelector<HTMLElement>('.fold-text')
+      if (!foldText) return
+      const footerWidth = brand.clientWidth
+      if (!force && footerWidth === lastWidth) return
+      lastWidth = footerWidth
+
+      const cs = getComputedStyle(brand)
+      const pl = parseFloat(cs.paddingLeft)
+      const pr = parseFloat(cs.paddingRight)
+      const available = footerWidth - pl - pr
+
+      const saved = foldText.style.getPropertyValue('--fold-text-font-size')
+      foldText.style.setProperty('--fold-text-font-size', '100px')
+      const textWidth = foldText.getBoundingClientRect().width
+      foldText.style.setProperty('--fold-text-font-size', saved)
+
+      setBrandFontSize(`${(available / textWidth) * 100}px`)
+    }
+
+    fit()
+    document.fonts.ready.then(() => fit(true))
+    const ro = new ResizeObserver(() => fit())
+    ro.observe(brand)
+    return () => ro.disconnect()
+  }, [])
 
   // Canais sem href são decorativos e não renderizam link
   const channels = contact.channels.filter((ch) => ch.href)
@@ -84,6 +121,7 @@ export function Footer() {
 
       {/* Marca gigante — sobe 120px pra dar mais impacto */}
       <div
+        ref={brandRef}
         className={styles.brand}
         aria-hidden="true"
         data-reveal="up"
@@ -106,7 +144,7 @@ export function Footer() {
           refoldAngle={45}
           perspective={700}
           creaseShading={0.55}
-          fontSize="inherit"
+          fontSize={brandFontSize}
           fontWeight={900}
         />
       </div>
