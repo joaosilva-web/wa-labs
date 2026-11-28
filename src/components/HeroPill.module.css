@@ -32,6 +32,9 @@
   border-radius: var(--radius-pill);
   background: var(--color-primary);
   color: var(--color-on-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* Corte seco: só o slide ativo aparece, sem transição */

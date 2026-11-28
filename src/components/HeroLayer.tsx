@@ -8,6 +8,7 @@ import styles from './HeroLayer.module.css'
 export function HeroLayer() {
   return (
     <div className={styles.layer} aria-hidden="true">
+      <div className={styles.media} />
       <div className={styles.overlay} />
     </div>
   )
