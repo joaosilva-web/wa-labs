@@ -58,10 +58,14 @@ export function useViewProgress(
     update()
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', schedule)
+    // touchmove garante atualizações contínuas no iOS (scroll events podem ser
+    // batched/deferidos durante o gesto de toque)
+    document.addEventListener('touchmove', schedule, { passive: true })
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', schedule)
       window.removeEventListener('resize', schedule)
+      document.removeEventListener('touchmove', schedule)
       target.style.removeProperty(varName)
     }
   }, [ref, targetRef, start, end, varName, reduced])
