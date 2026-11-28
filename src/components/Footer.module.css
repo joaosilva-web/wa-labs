@@ -165,3 +165,12 @@
   padding-inline: max(var(--space-6), (100vw - var(--container-wide)) / 2);
 }
 
+/* no mobile a marca ficaria muito grande preenchendo a largura total;
+   padding extra reduz o available lido pelo JS → fonte ~50% menor */
+@media (max-width: 600px) {
+  .brand {
+    padding-inline: 25vw;
+    font-size: calc(50vw / 5.5); /* 50vw = 100vw - 2×25vw; JS sobrepõe com valor exato */
+  }
+}
+
