@@ -1,0 +1,237 @@
+/*
+ * Links page — bio do Instagram.
+ * Mobile-first, max 480px, centralizado.
+ * Tokens: apenas os existentes em tokens.css.
+ * Animação: fade + translateY escalonado por --delay.
+ */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/* ── página ── */
+.page {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--color-bg);
+  overflow: hidden;
+  padding: var(--space-8) var(--space-6);
+}
+
+/* ── marca d'água ── */
+.watermark {
+  position: fixed;
+  right: -0.15em;
+  bottom: -0.1em;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(14rem, 50vw, 22rem);
+  line-height: 1;
+  color: var(--color-primary);
+  opacity: 0.05;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* ── card central ── */
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding-top: var(--space-8);
+  padding-bottom: var(--space-12);
+}
+
+/* ── animação compartilhada ── */
+.logoWrap,
+.studio,
+.eyebrow,
+.tagline,
+.btn,
+.footer {
+  animation: fadeUp 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--delay, 0) * 80ms + 60ms);
+}
+
+/* ── cabeçalho ── */
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+/* marca 和 */
+.mark {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.studio {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  margin-top: var(--space-1);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.tagline {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+  max-width: 28ch;
+}
+
+/* ── nav de botões ── */
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+/* ── botão base ── */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: 52px;
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: var(--text-sm);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* botão principal — moegi */
+.btnPrimary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 4px 16px -4px color-mix(in srgb, var(--color-primary) 55%, transparent);
+}
+
+.btnPrimary:hover {
+  background: color-mix(in srgb, var(--color-primary) 85%, var(--sumi));
+  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--color-primary) 50%, transparent);
+}
+
+/* botões secundários — outline */
+.btnSecondary {
+  background: transparent;
+  color: var(--color-text);
+  border: 1.5px solid var(--color-border);
+}
+
+.btnSecondary:hover {
+  background: color-mix(in srgb, var(--color-text) 5%, transparent);
+  border-color: color-mix(in srgb, var(--color-text) 25%, transparent);
+}
+
+.btnLabel {
+  /* overflow seguro para textos longos (email) */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btnIcon {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  opacity: 0.65;
+}
+
+/* ── rodapé ── */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.footerSep {
+  opacity: 0.4;
+}
+
+/* ── responsivo ── */
+@media (max-width: 360px) {
+  .page {
+    padding-inline: var(--space-4);
+  }
+
+  .btn {
+    font-size: 0.8rem;
+  }
+}
+
+/* ── reduced motion ── */
+/* global.css já reseta animations; garantia extra aqui */
+@media (prefers-reduced-motion: reduce) {
+  .logoWrap,
+  .studio,
+  .eyebrow,
+  .tagline,
+  .btn,
+  .footer {
+    animation: none;
+  }
+}

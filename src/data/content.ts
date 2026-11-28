@@ -440,8 +440,33 @@ export const contact = {
     // Instagram / LinkedIn: deixar comentado como exemplo; canal sem href não renderiza
     // { label: 'Instagram', value: '@walabs' },
   ],
-  projectTypes: ['Site', 'Sistema web', 'App mobile', 'Outro'],
+  projectTypes: ['Branding', 'Site', 'Sistema web', 'App mobile', 'Outro'],
   budgets: ['Até R$ 2 mil', 'R$ 2–5 mil', 'R$ 5–10 mil', 'Acima de R$ 10 mil', 'Ainda não sei'], // TODO: revisar faixas
   email: _email,
   whatsapp: _whatsapp,
+}
+
+const _instagram = 'https://instagram.com/walabs.studio'
+const _waMsg = encodeURIComponent('Olá! Vim pelo Instagram e quero um orçamento.')
+
+export const links = {
+  studio: 'Wa Labs Studio',
+  eyebrow: '和 · harmonia entre design e código',
+  tagline: 'Identidade visual, sites e apps para o seu negócio crescer.',
+  cta: [
+    {
+      label: 'Peça seu orçamento',
+      href: `${_whatsapp}?text=${_waMsg}`,
+      variant: 'primary' as const,
+      external: true,
+    },
+    { label: 'Ver o site completo', href: '/', variant: 'secondary' as const, external: false },
+    { label: 'Portfólio', href: '/#portfolio', variant: 'secondary' as const, external: false },
+    { label: _email, href: `mailto:${_email}`, variant: 'secondary' as const, external: false },
+    { label: '@walabs.studio', href: _instagram, variant: 'secondary' as const, external: true },
+  ],
+  footer: {
+    copy: '© Wa Labs Studio',
+    tagline: 'Atendimento online · todo o Brasil',
+  },
 }

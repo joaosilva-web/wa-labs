@@ -45,5 +45,13 @@ export default defineConfig(({ mode }) => {
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: 'index.html',
+          links: 'links.html',
+        },
+      },
+    },
   }
 })
