@@ -1,9 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLoader } from '../context/LoaderContext'
-import { hero, heroReel, type TitleSegment } from '../data/content'
+import { hero, type TitleSegment } from '../data/content'
 import { useClock } from '../hooks/useClock'
 import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery'
-import { useReel } from '../hooks/useReel'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 import { Button } from './Button'
 import FoldText from './FoldText'
@@ -69,7 +68,6 @@ export function Hero() {
   const pinned = !reduced
 
   // Único estado React ligado ao scroll: muda só ao cruzar p = 0
-  const [scrolled, setScrolled] = useState(false)
   // Espiral: para de desenhar quando o fade-out termina (muda só ao cruzar p = 0.3)
   const [spiralOn, setSpiralOn] = useState(true)
 
@@ -77,7 +75,6 @@ export function Hero() {
   const tokyo = useClock('Asia/Tokyo', { seconds: false })
   // Nada se move atrás do preloader: reel, peso e espiral começam quando ele termina
   const { isDone } = useLoader()
-  const reelIndex = useReel(heroReel.length, 1200, scrolled || !isDone)
 
   /** Mede a pílula visível "em repouso" (sem o translate da linha) relativa ao sticky. */
   const measurePill = useCallback(() => {
@@ -133,7 +130,7 @@ export function Hero() {
       if (wrapperRef.current && wrapperRef.current.dataset.tone !== tone) {
         wrapperRef.current.dataset.tone = tone
       }
-      setScrolled(p > 0)
+
       setSpiralOn(p < 0.3)
     },
     { pinnedRef: stickyRef, enabled: pinned },
@@ -147,7 +144,6 @@ export function Hero() {
     sticky?.removeAttribute('data-expanded')
     if (wrapperRef.current) wrapperRef.current.dataset.tone = 'light'
     document.documentElement.style.removeProperty('--header-hide')
-    setScrolled(false)
     setSpiralOn(true)
   }, [pinned])
   useEffect(
@@ -229,7 +225,7 @@ export function Hero() {
         </div>
 
         {/* Pílula → tela cheia → escuro (dirigido por --p) */}
-        {pinned && <HeroLayer items={heroReel} active={reelIndex} />}
+        {pinned && <HeroLayer />}
       </div>
     </section>
   )
