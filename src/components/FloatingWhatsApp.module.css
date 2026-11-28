@@ -147,7 +147,7 @@
 }
 
 .wrapper[data-expanded] .fab {
-  width: 192px;
+  width: 210px;
 }
 
 /* ---------- link e conteúdo ---------- */
@@ -156,7 +156,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
   width: 100%;
   height: 100%;
   color: inherit;
@@ -184,14 +183,17 @@
   white-space: nowrap;
   overflow: hidden;
   max-width: 0;
+  margin-left: 0;
   opacity: 0;
   transition:
     max-width 0.3s var(--ease),
+    margin-left 0.3s var(--ease),
     opacity 0.2s var(--ease);
 }
 
 .wrapper[data-expanded] .label {
-  max-width: 130px;
+  max-width: 160px;
+  margin-left: var(--space-3);
   opacity: 1;
 }
 
