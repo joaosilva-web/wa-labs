@@ -132,8 +132,19 @@ export function Contact() {
                       type="button"
                       className={styles.copyBtn}
                       onClick={handleCopy}
+                      aria-label={copyState === 'ok' ? 'Copiado' : copyState === 'err' ? 'Não foi possível copiar' : 'Copiar e-mail'}
+                      data-state={copyState}
                     >
-                      {copyState === 'ok' ? 'Copiado ✓' : copyState === 'err' ? 'Não foi possível copiar' : 'Copiar'}
+                      {copyState === 'ok' ? (
+                        /* checkmark */
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="2.5 8.5 6.5 12.5 13.5 4.5" /></svg>
+                      ) : copyState === 'err' ? (
+                        /* X */
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><line x1="3" y1="3" x2="13" y2="13" /><line x1="13" y1="3" x2="3" y2="13" /></svg>
+                      ) : (
+                        /* copy */
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" /><path d="M5 11H3a1.5 1.5 0 0 1-1.5-1.5V3A1.5 1.5 0 0 1 3 1.5h6.5A1.5 1.5 0 0 1 11 3v2" /></svg>
+                      )}
                     </button>
                   )}
                 </li>
