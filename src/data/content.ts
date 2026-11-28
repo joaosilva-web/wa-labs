@@ -389,29 +389,33 @@ export const portfolioSection = {
 
 export const portfolioProjects: PortfolioProject[] = [
   {
-    kanji: '美',
-    reading: 'Bi',
-    meaning: 'Beleza',
+    kanji: '衣',
+    reading: 'Koromo',
+    meaning: 'Vestimenta',
     title: 'Andreia Ribeiro',
     description:
-      'Identidade visual e site de portfólio para profissional de estética e bem-estar em Maringá. ' +
-      'Do logotipo ao deploy — tudo construído do zero com foco em conversão e performance.',
+      'Site institucional para ateliê de vestidos de noiva, festa e locação de trajes em Maringá. ' +
+      'Design system completo — do logotipo à tipografia editorial — com paleta em tons de ouro e marfim.',
     tags: ['Branding', 'Site'],
     href: 'https://andreia-ribeiro-xi.vercel.app/',
     year: 2025,
     palette: [
-      { hex: '#EDE0D4', name: 'Nude' },
-      { hex: '#C4956A', name: 'Caramelo' },
-      { hex: '#3D2B1F', name: 'Mogno' },
-      { hex: '#F9F5F0', name: 'Creme' },
+      { hex: '#FFFDF8', name: 'Marfim' },
+      { hex: '#F9F1D8', name: 'Manteiga' },
+      { hex: '#B99847', name: 'Ouro' },
+      { hex: '#7A6230', name: 'Bronze' },
+      { hex: '#3D3226', name: 'Café' },
     ],
     typography: [
       { name: 'Cormorant Garamond', role: 'Títulos' },
-      { name: 'Inter', role: 'Corpo' },
+      { name: 'Jost', role: 'Corpo' },
+      { name: 'IBM Plex Mono', role: 'Labels' },
     ],
     scope: [
       'Logo e identidade visual',
+      'Design system completo',
       'Site institucional',
+      'Animações (GSAP + WebGL)',
       'Responsivo (mobile-first)',
       'SEO básico',
     ],
