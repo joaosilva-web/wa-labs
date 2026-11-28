@@ -1,0 +1,31 @@
+/*
+ * WaMark — ícone 和 feito com os traços de KANJI_STROKES.
+ * Comporta-se como um caractere inline: herda size (1em) e color (currentColor).
+ */
+
+.svg {
+  display: inline-block;
+  vertical-align: -0.1em;
+  flex: none;
+}
+
+/* ── animação de desenho (stroke-dashoffset) ── */
+/* pathLength="1" normaliza cada traço; CSS move dashoffset 1 → 0.         */
+/* --stroke-i (0-7) por path controla o stagger; --wm-delay atrasa o bloco. */
+@keyframes draw {
+  from { stroke-dashoffset: 1; }
+  to   { stroke-dashoffset: 0; }
+}
+
+.drawIn path {
+  stroke-dasharray: 1;
+  animation: draw 0.35s ease-out both;
+  animation-delay: calc(var(--wm-delay, 0ms) + var(--stroke-i, 0) * 50ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawIn path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}

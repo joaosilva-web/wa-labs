@@ -1,3 +1,4 @@
+import { WaMark } from './WaMark'
 import pillStyles from './HeroPill.module.css'
 import styles from './HeroLayer.module.css'
 
@@ -11,7 +12,7 @@ export function HeroLayer() {
   return (
     <div className={styles.layer} aria-hidden="true">
       <div className={styles.media}>
-        <span className={pillStyles.kanji}>和</span>
+        <WaMark className={pillStyles.kanji} />
       </div>
       <div className={styles.overlay} />
     </div>

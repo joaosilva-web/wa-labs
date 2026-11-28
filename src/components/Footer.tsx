@@ -4,6 +4,7 @@ import { scrollToTop as lenisScrollToTop } from '../lenis'
 import FoldText from './FoldText'
 import { Logo } from './Logo'
 import { RollText } from './RollText'
+import { WaMark } from './WaMark'
 import styles from './Footer.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -38,7 +39,9 @@ export function Footer() {
       const textWidth = foldText.getBoundingClientRect().width
       foldText.style.setProperty('--fold-text-font-size', saved)
 
-      setBrandFontSize(`${(available / textWidth) * 100}px`)
+      // WaMark segue inline após o FoldText: viewBox 98×95 → ~1.032em de largura por 1em de altura
+      const waMarkWidth = 100 * (98 / 95)
+      setBrandFontSize(`${(available / (textWidth + waMarkWidth)) * 100}px`)
     }
 
     fit()
@@ -115,7 +118,7 @@ export function Footer() {
         {/* Linha de copyright */}
         <div className={styles.bar} data-reveal="up" style={{ '--reveal-delay': '360ms' } as CSSProperties}>
           <span>© {year} Wa Labs</span>
-          <span>Feito em harmonia — 和</span>
+          <span>Feito em harmonia — <WaMark size="1em" /></span>
         </div>
       </div>
 
@@ -129,7 +132,7 @@ export function Footer() {
         style={{ '--reveal-dist': '120px' } as CSSProperties}
       >
         <FoldText
-          text="WA LABS 和"
+          text="WA LABS "
           foldStyle="paper"
           splitBy="char"
           hinge="top"
@@ -147,6 +150,14 @@ export function Footer() {
           fontSize={brandFontSize}
           fontWeight={900}
         />
+        {brandFontSize !== 'inherit' && (
+          <WaMark
+            size={brandFontSize}
+            drawIn
+            drawDelay={270}
+            className={styles.brandMark}
+          />
+        )}
       </div>
     </footer>
   )

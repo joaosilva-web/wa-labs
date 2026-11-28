@@ -144,6 +144,12 @@
 }
 
 /* ---------- Marca gigante ---------- */
+
+/* WaMark inline após "WA LABS ": alinha com a linha de base do texto display */
+.brandMark {
+  vertical-align: 0.02em;
+}
+
 .brand {
   font-family: var(--font-display);
   font-weight: 900;
