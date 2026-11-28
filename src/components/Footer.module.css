@@ -147,8 +147,6 @@
 .brand {
   font-family: var(--font-display);
   font-weight: 900;
-  /* font-size é definido pelo useEffect em Footer.tsx (medição real do texto);
-     o valor aqui é só um fallback pra antes do JS rodar */
   font-size: calc(100vw / 5.8);
   line-height: 0.88;
   white-space: nowrap;
@@ -159,7 +157,3 @@
   padding-inline: max(var(--space-6), (100vw - var(--container-wide)) / 2);
 }
 
-.brandChar {
-  display: inline;
-  font-weight: 900; /* base; useProximityWeight sobrescreve via font-variation-settings */
-}
