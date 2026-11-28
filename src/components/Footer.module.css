@@ -13,7 +13,7 @@
 }
 
 /* o quadradinho do logo vira escuro sobre o verde */
-.footer :global(.logo) :global([class*='mark']) {
+.footer :global(.logo) :global([class*="mark"]) {
   background: var(--color-inverse-bg);
   color: var(--color-inverse-text);
 }
@@ -169,8 +169,10 @@
    padding extra reduz o available lido pelo JS → fonte ~50% menor */
 @media (max-width: 600px) {
   .brand {
-    padding-inline: 25vw;
-    font-size: calc(50vw / 5.5); /* 50vw = 100vw - 2×25vw; JS sobrepõe com valor exato */
+    padding-inline: 20vw;
+    font-size: calc(
+      50vw / 5.5
+    ); /* 50vw = 100vw - 2×25vw; JS sobrepõe com valor exato */
   }
 
   /* data-reveal usa IntersectionObserver com rootMargin -8% no fundo (~68px).
@@ -182,4 +184,3 @@
     translate: 0 0;
   }
 }
-
