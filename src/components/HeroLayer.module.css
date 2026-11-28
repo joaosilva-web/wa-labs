@@ -46,6 +46,9 @@
   background: var(--color-primary);
   color: var(--color-on-primary);
   font-size: var(--pill-fs, 1rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
   /* o 和 cresce da altura da pílula até ~55svh */
   --kanji-size: calc(
     var(--pill-h, 0px) * 0.68 * var(--k) + 55svh * var(--e2, 0)
