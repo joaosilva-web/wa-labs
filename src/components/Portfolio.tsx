@@ -1,21 +1,24 @@
 import { type CSSProperties } from 'react'
 import { portfolioProjects, portfolioSection as copy, sections } from '../data/content'
-import { usePointerEffects } from '../hooks/useMediaQuery'
-import { RollText } from './RollText'
 import { SectionMeta } from './SectionMeta'
 import styles from './Portfolio.module.css'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-// Portfólio: seção 5 (ímpar → espelhada): título da direita, texto da esquerda.
-const ITEM_DIR = ['left', 'right'] as const
+const scoreLevel = (n: number) => (n >= 90 ? 'good' : n >= 50 ? 'ok' : 'bad')
+
+const lighthouseKeys = [
+  { key: 'performance',   label: 'Performance' },
+  { key: 'accessibility', label: 'Acessib.' },
+  { key: 'bestPractices', label: 'Práticas' },
+  { key: 'seo',           label: 'SEO' },
+] as const
 
 export function Portfolio() {
-  const pointerFx = usePointerEffects()
-
-  const countLabel = portfolioProjects.length === 1
-    ? `${pad(portfolioProjects.length)} ${copy.countLabel}`
-    : `${pad(portfolioProjects.length)} ${copy.countLabel}s`
+  const countLabel =
+    portfolioProjects.length === 1
+      ? `${pad(portfolioProjects.length)} ${copy.countLabel}`
+      : `${pad(portfolioProjects.length)} ${copy.countLabel}s`
 
   return (
     <section id="portfolio" className={styles.portfolio} data-tone="dark">
@@ -28,59 +31,162 @@ export function Portfolio() {
         />
 
         <div className={styles.head}>
+          {/* seção 05 (ímpar → espelhada): título da direita */}
           <h2 className={styles.title} data-reveal="right" data-reveal-title="">
             <span className={styles.light}>{copy.title[0]}</span>
             <span className={styles.heavy}>{copy.title[1]}</span>
           </h2>
-          <p className={styles.lead} data-reveal="left" style={{ '--reveal-delay': '120ms' } as CSSProperties}>
+          <p
+            className={styles.lead}
+            data-reveal="left"
+            style={{ '--reveal-delay': '120ms' } as CSSProperties}
+          >
             {copy.lead}
           </p>
         </div>
 
-        <ol className={styles.list} data-fx={pointerFx || undefined}>
+        <ol className={styles.list}>
           {portfolioProjects.map((project, i) => (
             <li
               key={project.title}
-              className={styles.item}
-              style={{ '--i': i, '--reveal-delay': `${i * 90}ms` } as CSSProperties}
-              data-reveal={ITEM_DIR[i % 2]}
+              data-reveal="up"
+              style={{ '--reveal-delay': `${i * 120}ms` } as CSSProperties}
             >
-              <a
-                href={project.href}
-                className={styles.row}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="hover"
+              <article
+                className={styles.card}
+                style={{ '--palette-accent': project.palette[0]?.hex } as CSSProperties}
               >
-                <span className={styles.num}>{pad(i + 1)}</span>
-
-                <span className={styles.kanjiCol} aria-hidden="true">
-                  <span className={styles.kanji}>{project.kanji}</span>
-                  <span className={styles.reading}>
-                    {project.reading} · {project.meaning}
+                {/* ── Capa ── */}
+                <div className={styles.cover}>
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`Prévia do projeto ${project.title}`}
+                      className={styles.coverImg}
+                      loading="lazy"
+                    />
+                  ) : null}
+                  <span className={styles.coverKanji} aria-hidden="true">
+                    {project.kanji}
                   </span>
-                </span>
+                </div>
 
-                <div className={styles.body}>
-                  <h3 className={styles.projectTitle}>
-                    {pointerFx ? <RollText>{project.title}</RollText> : project.title}
-                  </h3>
+                {/* ── Conteúdo ── */}
+                <div className={styles.cardInner}>
+                  {/* Cabeçalho: kanji + título + meta */}
+                  <div className={styles.cardHead}>
+                    <div className={styles.kanjiCol} aria-hidden="true">
+                      <span className={styles.kanji}>{project.kanji}</span>
+                      <span className={styles.reading}>
+                        {project.reading} · {project.meaning}
+                      </span>
+                    </div>
+
+                    <div className={styles.titleGroup}>
+                      {project.href ? (
+                        <a
+                          href={project.href}
+                          className={styles.projectLink}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-cursor="hover"
+                        >
+                          <h3 className={styles.projectTitle}>{project.title}</h3>
+                          <span className={styles.arrow} aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <h3 className={styles.projectTitle}>{project.title}</h3>
+                      )}
+
+                      <div className={styles.cardMeta}>
+                        <ul className={styles.tags}>
+                          {project.tags.map((tag) => (
+                            <li key={tag}>{tag}</li>
+                          ))}
+                        </ul>
+                        <span className={styles.year}>{project.year}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Descrição */}
                   <p className={styles.description}>{project.description}</p>
-                </div>
 
-                <div className={styles.meta}>
-                  <span className={styles.year}>{project.year}</span>
-                  <ul className={styles.tags}>
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </div>
+                  {/* Paleta · Tipografia · Escopo */}
+                  <div className={styles.details}>
+                    {/* Paleta */}
+                    <div className={styles.detailBlock}>
+                      <span className={styles.detailLabel}>Paleta</span>
+                      <div className={styles.palette}>
+                        {project.palette.map((swatch) => (
+                          <div key={swatch.hex} className={styles.swatchWrap}>
+                            <span
+                              className={styles.swatchColor}
+                              style={{ background: swatch.hex }}
+                              title={`${swatch.name} ${swatch.hex}`}
+                            />
+                            <span className={styles.swatchName}>{swatch.name}</span>
+                            <span className={styles.swatchHex}>{swatch.hex}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
 
-                <span className={styles.arrow} aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+                    {/* Tipografia */}
+                    <div className={styles.detailBlock}>
+                      <span className={styles.detailLabel}>Tipografia</span>
+                      <ul className={styles.fonts}>
+                        {project.typography.map((font) => (
+                          <li key={font.name}>
+                            <span className={styles.fontName}>{font.name}</span>
+                            <span className={styles.fontRole}>{font.role}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Escopo */}
+                    <div className={styles.detailBlock}>
+                      <span className={styles.detailLabel}>Escopo</span>
+                      <ul className={styles.scopeList}>
+                        {project.scope.map((item) => (
+                          <li key={item} className={styles.scopeItem}>
+                            <span className={styles.scopeCheck} aria-hidden="true">✓</span>
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  {/* Lighthouse */}
+                  {project.lighthouse && (
+                    <div className={styles.lighthouseWrap}>
+                      <span className={styles.lighthouseLabel}>Lighthouse</span>
+                      <div className={styles.scores}>
+                        {lighthouseKeys.map(({ key, label }) => {
+                          const value = project.lighthouse![key]
+                          return (
+                            <div
+                              key={key}
+                              className={styles.score}
+                              data-level={scoreLevel(value)}
+                            >
+                              <div
+                                className={styles.ring}
+                                style={{ '--score': value } as CSSProperties}
+                              >
+                                <span className={styles.scoreValue}>{value}</span>
+                              </div>
+                              <span className={styles.scoreKey}>{label}</span>
+                            </div>
+                          )
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </article>
             </li>
           ))}
         </ol>
