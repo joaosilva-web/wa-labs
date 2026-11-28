@@ -65,9 +65,11 @@ const findHeroPill = () =>
 interface PreloaderProps {
   /** Elemento-alvo para a animação de fechamento. Padrão: pílula da hero. */
   findTarget?: () => HTMLElement | null | undefined
+  /** 'brand': fundo verde da marca, traços e texto em #333. Padrão: escuro. */
+  theme?: 'default' | 'brand'
 }
 
-export function Preloader({ findTarget = findHeroPill }: PreloaderProps) {
+export function Preloader({ findTarget = findHeroPill, theme = 'default' }: PreloaderProps) {
   const { finish } = useLoader()
   const [mode] = useState<Mode>(readMode)
 
@@ -95,8 +97,8 @@ export function Preloader({ findTarget = findHeroPill }: PreloaderProps) {
     lenis?.stop()
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
     html.style.overflow = 'hidden'
-    // o gutter reservado da barra de rolagem pinta o fundo do html: escuro como o loader
-    html.style.background = 'var(--color-inverse-bg)'
+    // o gutter reservado da barra de rolagem pinta o fundo do html: igual ao loader
+    html.style.background = theme === 'brand' ? 'var(--color-primary)' : 'var(--color-inverse-bg)'
     const unlock = () => {
       html.style.removeProperty('overflow')
       html.style.removeProperty('background')
@@ -242,6 +244,7 @@ export function Preloader({ findTarget = findHeroPill }: PreloaderProps) {
       ref={rootRef}
       className={styles.root}
       data-mode={mode}
+      data-theme={theme}
       role="progressbar"
       aria-label={copy.ariaLabel}
       aria-valuemin={0}

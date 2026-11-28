@@ -152,6 +152,24 @@
   }
 }
 
+/* ---------- tema brand: fundo verde, traços escuros ---------- */
+.root[data-theme='brand'] {
+  background: var(--color-primary);
+  color: #333333;
+}
+
+.root[data-theme='brand'] .svg path {
+  stroke: #333333;
+}
+
+.root[data-theme='brand'] .bar {
+  background: #333333;
+}
+
+.root[data-theme='brand'] .track {
+  background: color-mix(in srgb, #333333 12%, transparent);
+}
+
 /* Reduced motion: sem pílula, só um fade simples no fim
    (o global.css zera transições; aqui o fade é intencional e curto) */
 .root[data-mode='reduced'] {
