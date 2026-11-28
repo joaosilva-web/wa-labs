@@ -76,7 +76,7 @@
 .cover {
   position: relative;
   overflow: hidden;
-  min-height: 500px;
+  min-height: 400px;
   background: linear-gradient(
     140deg,
     color-mix(in srgb, var(--palette-accent, var(--color-primary)) 10%, var(--color-inverse-bg)),
