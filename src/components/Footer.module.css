@@ -153,7 +153,9 @@
 .brand {
   font-family: var(--font-display);
   font-weight: 900;
-  font-size: calc(100vw / 5.8);
+  /* calcula o tamanho subtraindo o padding-inline para evitar overflow antes
+     do JS medir e corrigir; JS sempre sobrepõe com o valor exato */
+  font-size: calc((100vw - max(3rem, 100vw - var(--container-wide))) / 5.5);
   line-height: 0.88;
   white-space: nowrap;
   letter-spacing: -0.02em;
