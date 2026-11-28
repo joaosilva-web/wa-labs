@@ -12,7 +12,7 @@ function LinksApp() {
   return (
     <>
       <LinksPage />
-      {!isDone && <Preloader findTarget={findLinksLogo} />}
+      {!isDone && <Preloader findTarget={findLinksLogo} theme="brand" />}
     </>
   )
 }
