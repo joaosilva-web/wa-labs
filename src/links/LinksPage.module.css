@@ -2,6 +2,7 @@
  * Links page — bio do Instagram.
  * Mobile-first, max 480px, centralizado.
  * Tokens: apenas os existentes em tokens.css.
+ * Botões: componente Button reutilizado (RollText + useGlassShine + glassFinish).
  * Animação: fade + translateY escalonado por --delay.
  */
 
@@ -63,7 +64,7 @@
 .studio,
 .eyebrow,
 .tagline,
-.btn,
+.linkWrap,
 .footer {
   animation: fadeUp 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   animation-delay: calc(var(--delay, 0) * 80ms + 60ms);
@@ -126,71 +127,15 @@
   width: 100%;
 }
 
-/* ── botão base ── */
-.btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
+/* wrapper de animação por botão */
+.linkWrap {
+  width: 100%;
+}
+
+/* estica o Button para largura total + touch target ≥ 52px */
+.fullWidth {
   width: 100%;
   min-height: 52px;
-  padding: var(--space-3) var(--space-6);
-  border-radius: var(--radius-pill);
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: var(--text-sm);
-  text-decoration: none;
-  white-space: nowrap;
-  transition:
-    transform 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
-    background-color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
-    color 0.18s cubic-bezier(0.2, 0.7, 0.2, 1),
-    box-shadow 0.18s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn:active {
-  transform: translateY(0);
-}
-
-/* botão principal — moegi */
-.btnPrimary {
-  background: var(--color-primary);
-  color: var(--color-on-primary);
-  box-shadow: 0 4px 16px -4px color-mix(in srgb, var(--color-primary) 55%, transparent);
-}
-
-.btnPrimary:hover {
-  background: color-mix(in srgb, var(--color-primary) 85%, var(--sumi));
-  box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--color-primary) 50%, transparent);
-}
-
-/* botões secundários — outline */
-.btnSecondary {
-  background: transparent;
-  color: var(--color-text);
-  border: 1.5px solid var(--color-border);
-}
-
-.btnSecondary:hover {
-  background: color-mix(in srgb, var(--color-text) 5%, transparent);
-  border-color: color-mix(in srgb, var(--color-text) 25%, transparent);
-}
-
-.btnLabel {
-  /* overflow seguro para textos longos (email) */
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.btnIcon {
-  flex: none;
-  width: 11px;
-  height: 11px;
-  opacity: 0.65;
 }
 
 /* ── rodapé ── */
@@ -217,20 +162,15 @@
   .page {
     padding-inline: var(--space-4);
   }
-
-  .btn {
-    font-size: 0.8rem;
-  }
 }
 
 /* ── reduced motion ── */
-/* global.css já reseta animations; garantia extra aqui */
 @media (prefers-reduced-motion: reduce) {
   .logoWrap,
   .studio,
   .eyebrow,
   .tagline,
-  .btn,
+  .linkWrap,
   .footer {
     animation: none;
   }
