@@ -19,7 +19,7 @@ export function LinksPage() {
         {/* ── Cabeçalho ── */}
         <header className={styles.header}>
           <div className={styles.logoWrap} style={{ '--delay': '0' } as CSSProperties}>
-            <span className={styles.mark} aria-hidden="true">和</span>
+            <span className={styles.mark} aria-hidden="true" data-links-logo="">和</span>
           </div>
 
           <p className={styles.studio} style={{ '--delay': '1' } as CSSProperties}>
