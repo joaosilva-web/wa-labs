@@ -98,31 +98,3 @@
   text-transform: uppercase;
 }
 
-.badge {
-  /* "monta" na borda superior direita, sem cobrir o conteúdo */
-  position: absolute;
-  top: 0;
-  right: 0;
-  transform: translate(12%, -55%);
-  padding: 0.45em 0.8em;
-  border-radius: var(--radius-pill);
-  /* vidro fosco: fundo semitransparente + blur (sem refração SVG — é pequeno demais) */
-  background: color-mix(in srgb, var(--color-inverse-bg) 55%, transparent);
-  -webkit-backdrop-filter: blur(10px) saturate(1.4);
-  backdrop-filter: blur(10px) saturate(1.4);
-  /* os brancos aqui são cor de MATERIAL, não de interface */
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.35),
-    inset 0 0 0 1px rgb(255 255 255 / 0.12);
-  color: var(--color-inverse-text);
-  font-family: var(--font-mono);
-  /* em = tamanho do título: escala junto com a linha */
-  font-size: var(--pill-badge-size, 0.095em);
-  font-weight: 500;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
-  /* some no começo do scroll (p 0 → 0.05), junto com o congelamento do reel */
-  opacity: calc(1 - clamp(0, var(--p, 0) / 0.05, 1));
-}
