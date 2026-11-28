@@ -18,18 +18,13 @@ const alignClass = {
   end: styles.alignEnd,
 } as const
 
-function Segment({ segment, reelIndex }: { segment: TitleSegment; reelIndex: number }) {
+function Segment({ segment }: { segment: TitleSegment }) {
   if ('pill' in segment) {
     // espaços em volta: quando a pílula some (< 480px) as palavras não grudam
     return (
       <>
         {' '}
-        <HeroPill
-          items={heroReel}
-          active={reelIndex}
-          badgePrefix={hero.pillBadgePrefix}
-          className={styles.pillInline}
-        />{' '}
+        <HeroPill className={styles.pillInline} />{' '}
       </>
     )
   }
@@ -199,18 +194,13 @@ export function Hero() {
           {/* 3. Título gigante */}
           <div className={styles.titleWrap}>
             {/* Abaixo de 480px a pílula sai da linha e ganha a própria linha */}
-            <HeroPill
-              items={heroReel}
-              active={reelIndex}
-              badgePrefix={hero.pillBadgePrefix}
-              className={styles.pillStandalone}
-            />
+            <HeroPill className={styles.pillStandalone} />
 
             <h1 className={styles.title} aria-label={hero.titleLabel}>
               {hero.title.map((line, i) => (
                 <span key={i} className={`${styles.line} ${alignClass[line.align]}`} aria-hidden="true">
                   {line.segments.map((segment, j) => (
-                    <Segment key={j} segment={segment} reelIndex={reelIndex} />
+                    <Segment key={j} segment={segment} />
                   ))}
                 </span>
               ))}
