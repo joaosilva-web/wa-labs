@@ -469,8 +469,8 @@
   transform: scale(1.1);
 }
 
-/* anima o arco quando o item pai é revelado */
-.item[data-revealed] .ring {
+/* anima o arco quando a seção Lighthouse é revelada */
+.lighthouseWrap[data-revealed] .ring {
   animation: fillRing 1.4s var(--ease) var(--ring-delay, 0ms) both;
 }
 
