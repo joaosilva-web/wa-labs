@@ -73,13 +73,14 @@ export function Portfolio() {
 
                 {/* ── Conteúdo ── */}
                 <div className={styles.cardInner}>
-                  {/* Cabeçalho: revela da direita */}
-                  <div
-                    className={styles.cardHead}
-                    data-reveal="right"
-                    style={{ '--reveal-delay': `${i * 60 + 80}ms`, '--reveal-dist': '32px' } as CSSProperties}
-                  >
-                    <div className={styles.kanjiCol} aria-hidden="true">
+                  <div className={styles.cardHead}>
+                    {/* 1 — Kanji */}
+                    <div
+                      className={styles.kanjiCol}
+                      aria-hidden="true"
+                      data-reveal="right"
+                      style={{ '--reveal-delay': '60ms', '--reveal-dist': '32px' } as CSSProperties}
+                    >
                       <span className={styles.kanji}>{project.kanji}</span>
                       <span className={styles.reading}>
                         {project.reading} · {project.meaning}
@@ -87,6 +88,7 @@ export function Portfolio() {
                     </div>
 
                     <div className={styles.titleGroup}>
+                      {/* 2 — Título */}
                       {project.href ? (
                         <a
                           href={project.href}
@@ -94,15 +96,28 @@ export function Portfolio() {
                           target="_blank"
                           rel="noopener noreferrer"
                           data-cursor="hover"
+                          data-reveal="right"
+                          style={{ '--reveal-delay': '140ms', '--reveal-dist': '32px' } as CSSProperties}
                         >
                           <h3 className={styles.projectTitle}>{project.title}</h3>
                           <span className={styles.arrow} aria-hidden="true">↗</span>
                         </a>
                       ) : (
-                        <h3 className={styles.projectTitle}>{project.title}</h3>
+                        <h3
+                          className={styles.projectTitle}
+                          data-reveal="right"
+                          style={{ '--reveal-delay': '140ms', '--reveal-dist': '32px' } as CSSProperties}
+                        >
+                          {project.title}
+                        </h3>
                       )}
 
-                      <div className={styles.cardMeta}>
+                      {/* 3 — Tags + ano */}
+                      <div
+                        className={styles.cardMeta}
+                        data-reveal="up"
+                        style={{ '--reveal-delay': '210ms', '--reveal-dist': '16px' } as CSSProperties}
+                      >
                         <ul className={styles.tags}>
                           {project.tags.map((tag) => (
                             <li key={tag}>{tag}</li>
@@ -113,23 +128,22 @@ export function Portfolio() {
                     </div>
                   </div>
 
-                  {/* Descrição */}
+                  {/* 4 — Descrição */}
                   <p
                     className={styles.description}
                     data-reveal="up"
-                    style={{ '--reveal-delay': `${i * 60 + 160}ms`, '--reveal-dist': '20px' } as CSSProperties}
+                    style={{ '--reveal-delay': '290ms', '--reveal-dist': '20px' } as CSSProperties}
                   >
                     {project.description}
                   </p>
 
-                  {/* Paleta · Tipografia · Escopo */}
-                  <div
-                    className={styles.details}
-                    data-reveal="up"
-                    style={{ '--reveal-delay': `${i * 60 + 240}ms`, '--reveal-dist': '20px' } as CSSProperties}
-                  >
-                    {/* Paleta */}
-                    <div className={styles.detailBlock}>
+                  {/* 5 · 6 · 7 — Paleta / Tipografia / Escopo (cada coluna individualmente) */}
+                  <div className={styles.details}>
+                    <div
+                      className={styles.detailBlock}
+                      data-reveal="up"
+                      style={{ '--reveal-delay': '370ms', '--reveal-dist': '20px' } as CSSProperties}
+                    >
                       <span className={styles.detailLabel}>Paleta</span>
                       <div className={styles.palette}>
                         {project.palette.map((swatch) => (
@@ -146,8 +160,11 @@ export function Portfolio() {
                       </div>
                     </div>
 
-                    {/* Tipografia */}
-                    <div className={styles.detailBlock}>
+                    <div
+                      className={styles.detailBlock}
+                      data-reveal="up"
+                      style={{ '--reveal-delay': '440ms', '--reveal-dist': '20px' } as CSSProperties}
+                    >
                       <span className={styles.detailLabel}>Tipografia</span>
                       <ul className={styles.fonts}>
                         {project.typography.map((font) => (
@@ -159,8 +176,11 @@ export function Portfolio() {
                       </ul>
                     </div>
 
-                    {/* Escopo */}
-                    <div className={styles.detailBlock}>
+                    <div
+                      className={styles.detailBlock}
+                      data-reveal="up"
+                      style={{ '--reveal-delay': '510ms', '--reveal-dist': '20px' } as CSSProperties}
+                    >
                       <span className={styles.detailLabel}>Escopo</span>
                       <ul className={styles.scopeList}>
                         {project.scope.map((item) => (
@@ -173,14 +193,16 @@ export function Portfolio() {
                     </div>
                   </div>
 
-                  {/* Lighthouse */}
+                  {/* 8 · 9 · 10 · 11 · 12 — Lighthouse (label + cada anel) */}
                   {project.lighthouse && (
-                    <div
-                      className={styles.lighthouseWrap}
-                      data-reveal="up"
-                      style={{ '--reveal-delay': `${i * 60 + 320}ms`, '--reveal-dist': '20px' } as CSSProperties}
-                    >
-                      <span className={styles.lighthouseLabel}>Lighthouse</span>
+                    <div className={styles.lighthouseWrap}>
+                      <span
+                        className={styles.lighthouseLabel}
+                        data-reveal="up"
+                        style={{ '--reveal-delay': '580ms', '--reveal-dist': '16px' } as CSSProperties}
+                      >
+                        Lighthouse
+                      </span>
                       <div className={styles.scores}>
                         {lighthouseKeys.map(({ key, label }, ri) => {
                           const value = project.lighthouse![key]
@@ -189,13 +211,15 @@ export function Portfolio() {
                               key={key}
                               className={styles.score}
                               data-level={scoreLevel(value)}
+                              data-reveal="up"
+                              style={{
+                                '--reveal-delay': `${640 + ri * 70}ms`,
+                                '--reveal-dist': '16px',
+                              } as CSSProperties}
                             >
                               <div
                                 className={styles.ring}
-                                style={{
-                                  '--score-final': value,
-                                  '--ring-delay': `${ri * 150}ms`,
-                                } as CSSProperties}
+                                style={{ '--score-final': value } as CSSProperties}
                               >
                                 <span className={styles.scoreValue}>{value}</span>
                               </div>
