@@ -62,7 +62,12 @@ const findHeroPill = () =>
     (el) => el.getClientRects().length > 0,
   )
 
-export function Preloader() {
+interface PreloaderProps {
+  /** Elemento-alvo para a animação de fechamento. Padrão: pílula da hero. */
+  findTarget?: () => HTMLElement | null | undefined
+}
+
+export function Preloader({ findTarget = findHeroPill }: PreloaderProps) {
   const { finish } = useLoader()
   const [mode] = useState<Mode>(readMode)
 
@@ -176,22 +181,23 @@ export function Preloader() {
         return
       }
 
-      const pill = findHeroPill()
+      const targetEl = findTarget()
       const logo = logoRef.current
-      if (!pill || !logo) {
+      if (!targetEl || !logo) {
         root.dataset.state = 'fading'
         unlock()
         later(finishAll, CROSSFADE)
         return
       }
 
-      // fecha a tela cheia até o retângulo exato da pílula da hero
+      // fecha a tela cheia até o retângulo exato do alvo
       const box = root.getBoundingClientRect()
-      const p = pill.getBoundingClientRect()
+      const p = targetEl.getBoundingClientRect()
       const l = logo.getBoundingClientRect()
+      const radius = getComputedStyle(targetEl).borderRadius
       root.style.setProperty(
         '--clip',
-        `inset(${p.top - box.top}px ${box.right - p.right}px ${box.bottom - p.bottom}px ${p.left - box.left}px round ${p.height / 2}px)`,
+        `inset(${p.top - box.top}px ${box.right - p.right}px ${box.bottom - p.bottom}px ${p.left - box.left}px round ${radius})`,
       )
       // o logo (mesma proporção da pílula) encolhe e encaixa nela
       root.style.setProperty('--logo-x', `${p.left + p.width / 2 - (l.left + l.width / 2)}px`)
