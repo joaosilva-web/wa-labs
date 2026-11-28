@@ -353,6 +353,15 @@ export const faq = {
  * Portfólio
  * ------------------------------------------------------------- */
 
+export type PortfolioPalette = { hex: string; name: string }
+export type PortfolioFont = { name: string; role: string }
+export type PortfolioLighthouse = {
+  performance: number
+  accessibility: number
+  bestPractices: number
+  seo: number
+}
+
 export type PortfolioProject = {
   kanji: string
   reading: string
@@ -362,6 +371,12 @@ export type PortfolioProject = {
   tags: string[]
   href?: string
   year: number
+  /** Caminho relativo (ex: '/images/portfolio/projeto.jpg'). Sem src: placeholder com kanji. */
+  image?: string
+  palette: PortfolioPalette[]
+  typography: PortfolioFont[]
+  scope: string[]
+  lighthouse?: PortfolioLighthouse
 }
 
 export const portfolioSection = {
@@ -378,10 +393,29 @@ export const portfolioProjects: PortfolioProject[] = [
     reading: 'Bi',
     meaning: 'Beleza',
     title: 'Andreia Ribeiro',
-    description: 'Site de portfólio para profissional de estética e bem-estar em Maringá.',
+    description:
+      'Identidade visual e site de portfólio para profissional de estética e bem-estar em Maringá. ' +
+      'Do logotipo ao deploy — tudo construído do zero com foco em conversão e performance.',
     tags: ['Branding', 'Site'],
     href: 'https://andreia-ribeiro-xi.vercel.app/',
     year: 2025,
+    palette: [
+      { hex: '#EDE0D4', name: 'Nude' },
+      { hex: '#C4956A', name: 'Caramelo' },
+      { hex: '#3D2B1F', name: 'Mogno' },
+      { hex: '#F9F5F0', name: 'Creme' },
+    ],
+    typography: [
+      { name: 'Cormorant Garamond', role: 'Títulos' },
+      { name: 'Inter', role: 'Corpo' },
+    ],
+    scope: [
+      'Logo e identidade visual',
+      'Site institucional',
+      'Responsivo (mobile-first)',
+      'SEO básico',
+    ],
+    lighthouse: { performance: 97, accessibility: 100, bestPractices: 100, seo: 100 },
   },
 ]
 
