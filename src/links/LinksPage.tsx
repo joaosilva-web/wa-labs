@@ -1,13 +1,17 @@
-import { type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { links } from '../data/content'
 import { Button } from '../components/Button'
+import { SpiralBackground } from '../components/SpiralBackground'
 import styles from './LinksPage.module.css'
 
 export function LinksPage() {
+  const pageRef = useRef<HTMLElement>(null)
   const year = new Date().getFullYear()
 
   return (
-    <main className={styles.page}>
+    <main ref={pageRef} className={styles.page}>
+      <SpiralBackground trackRef={pageRef} />
+
       {/* marca d'água 和 */}
       <span className={styles.watermark} aria-hidden="true">和</span>
 
