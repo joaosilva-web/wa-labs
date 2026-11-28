@@ -4,7 +4,7 @@
  * Numeração única das seções — header, rótulos (00) Manifesto, (01) Serviços…
  * O Manifesto fica fora do nav, por isso é o 00.
  */
-export const sections = { manifesto: 0, servicos: 1, processo: 2, sobre: 3, duvidas: 4, contato: 5 } as const
+export const sections = { manifesto: 0, servicos: 1, processo: 2, sobre: 3, duvidas: 4, portfolio: 5, contato: 6 } as const
 export type SectionId = keyof typeof sections
 
 /** Número da seção com dois dígitos: 1 → "01". */
@@ -15,6 +15,7 @@ export const nav = [
   { label: 'Processo', href: '#processo', section: 'processo' },
   { label: 'Sobre', href: '#sobre', section: 'sobre' },
   { label: 'Dúvidas', href: '#duvidas', section: 'duvidas' },
+  { label: 'Portfólio', href: '#portfolio', section: 'portfolio' },
   { label: 'Contato', href: '#contato', section: 'contato' },
 ] as const
 
@@ -347,6 +348,42 @@ export const faq = {
     },
   ] satisfies FaqItem[],
 }
+
+/* ---------------------------------------------------------------
+ * Portfólio
+ * ------------------------------------------------------------- */
+
+export type PortfolioProject = {
+  kanji: string
+  reading: string
+  meaning: string
+  title: string
+  description: string
+  tags: string[]
+  href?: string
+  year: number
+}
+
+export const portfolioSection = {
+  label: 'Portfólio',
+  /** "01 trabalho" — o número vem do tamanho da lista */
+  countLabel: 'trabalho',
+  title: ['Projetos', 'entregues.'],
+  lead: 'Trabalhos reais, com clientes reais — cada um feito do zero pra funcionar.',
+}
+
+export const portfolioProjects: PortfolioProject[] = [
+  {
+    kanji: '美',
+    reading: 'Bi',
+    meaning: 'Beleza',
+    title: 'Andreia Ribeiro',
+    description: 'Site de portfólio para profissional de estética e bem-estar em Maringá.',
+    tags: ['Branding', 'Site'],
+    href: 'https://andreia-ribeiro-xi.vercel.app/',
+    year: 2025,
+  },
+]
 
 const _whatsapp = 'https://wa.me/5545999505463'
 const _email = 'contato@walabs.dev' // TODO: trocar pelo e-mail real
