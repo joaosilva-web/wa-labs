@@ -1,12 +1,17 @@
-import { type CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { links } from '../data/content'
+import { Button } from '../components/Button'
+import { SpiralBackground } from '../components/SpiralBackground'
 import styles from './LinksPage.module.css'
 
 export function LinksPage() {
+  const pageRef = useRef<HTMLElement>(null)
   const year = new Date().getFullYear()
 
   return (
-    <main className={styles.page}>
+    <main ref={pageRef} className={styles.page}>
+      <SpiralBackground trackRef={pageRef} />
+
       {/* marca d'água 和 */}
       <span className={styles.watermark} aria-hidden="true">和</span>
 
@@ -33,27 +38,30 @@ export function LinksPage() {
         {/* ── Botões ── */}
         <nav className={styles.nav} aria-label="Links principais">
           {links.cta.map((item, i) => (
-            <a
+            <div
               key={item.href}
-              href={item.href}
-              className={`${styles.btn} ${item.variant === 'primary' ? styles.btnPrimary : styles.btnSecondary}`}
+              className={styles.linkWrap}
               style={{ '--delay': String(i + 4) } as CSSProperties}
-              {...(item.external
-                ? { target: '_blank', rel: 'noopener noreferrer' }
-                : {})}
             >
-              <span className={styles.btnLabel}>{item.label}</span>
-              {item.external && (
-                <svg className={styles.btnIcon} viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M2 10L10 2M4.5 2H10v5.5" />
-                </svg>
-              )}
-            </a>
+              <Button
+                href={item.href}
+                variant={item.variant === 'primary' ? 'primary' : 'ghost'}
+                className={styles.fullWidth}
+                {...(item.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+              >
+                {item.label}{item.external ? ' ↗' : ''}
+              </Button>
+            </div>
           ))}
         </nav>
 
         {/* ── Rodapé ── */}
-        <footer className={styles.footer} style={{ '--delay': String(links.cta.length + 4) } as CSSProperties}>
+        <footer
+          className={styles.footer}
+          style={{ '--delay': String(links.cta.length + 4) } as CSSProperties}
+        >
           <span>© {year} Wa Labs Studio</span>
           <span className={styles.footerSep} aria-hidden="true">·</span>
           <span>{links.footer.tagline}</span>
