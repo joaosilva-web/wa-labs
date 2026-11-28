@@ -263,7 +263,7 @@ export function About() {
           <div ref={photoColRef} className={styles.photoCol}>
             {/* sombra fora do clip-path da pílula: inclina junto e se desloca com o tilt */}
             {cardTilt && <div className={styles.photoShadow} aria-hidden="true" />}
-            <div className={styles.photoWrap}>
+            <div className={styles.photoWrap} data-cursor="block">
               {photoFailed ? (
                 /* Fallback: 和 kanji sobre fundo verde (só se a foto não carregar) */
                 <div className={styles.photoFallback} aria-hidden="true">

@@ -91,7 +91,7 @@ export function FloatingWhatsApp() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Conversar no WhatsApp (abre em nova aba)"
-          data-cursor="hover"
+          data-cursor="block"
           className={styles.link}
           tabIndex={shown ? 0 : -1}
         >

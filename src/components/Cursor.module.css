@@ -1,39 +1,33 @@
-/* O cursor nativo continua visível — isto é só o acompanhante. */
-.cursor {
+.canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+.drop {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 1000;
-  pointer-events: none;
-  will-change: transform;
-  transition: opacity 0.2s var(--ease);
-}
-
-.cursor[data-state='hidden'] {
-  opacity: 0;
-}
-
-.shape {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 8px;
-  height: 8px;
-  border: 1px solid transparent;
+  width: 10px;
+  height: 10px;
   border-radius: 50%;
-  background: var(--color-accent);
-  transform: translate(-50%, -50%);
-  transition:
-    width 0.25s var(--ease),
-    height 0.25s var(--ease),
-    background-color 0.25s var(--ease),
-    border-color 0.25s var(--ease);
+  pointer-events: none;
+  z-index: 10000;
+  opacity: 0;
+  transform-origin: 5px 5px;
+  /* color is set via JS inline style (background = current ink color) */
 }
 
-/* Sobre links e botões: anel vazado */
-.cursor[data-state='hover'] .shape {
-  width: 36px;
-  height: 36px;
-  border-color: var(--color-text);
-  background: transparent;
-}
+/* global cursor rules — only apply when hook adds ink-cursor class */
+:global(html.ink-cursor) { cursor: none; }
+:global(html.ink-cursor a),
+:global(html.ink-cursor button),
+:global(html.ink-cursor [role="button"]),
+:global(html.ink-cursor [data-cursor]) { cursor: none; }
+:global(html.ink-cursor input),
+:global(html.ink-cursor textarea),
+:global(html.ink-cursor select),
+:global(html.ink-cursor [contenteditable]) { cursor: text; }
