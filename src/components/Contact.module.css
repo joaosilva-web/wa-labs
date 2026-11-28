@@ -137,22 +137,37 @@
 
 .copyBtn {
   flex: none;
-  margin-left: var(--space-4);
-  padding: var(--space-2) var(--space-3);
+  margin-left: var(--space-3);
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-sm);
   background: none;
   color: var(--muted);
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+}
+
+.copyBtn svg {
+  width: 15px;
+  height: 15px;
 }
 
 .copyBtn:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
+}
+
+.copyBtn[data-state='ok'] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.copyBtn[data-state='err'] {
+  border-color: #ef4444;
+  color: #ef4444;
 }
 
 /* Relógios */
