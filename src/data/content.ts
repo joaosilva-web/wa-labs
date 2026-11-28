@@ -399,6 +399,7 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: ['Branding', 'Site'],
     href: 'https://andreia-ribeiro-xi.vercel.app/',
     year: 2025,
+    image: '/images/portfolio/capa-andreia-ribeiro.png',
     palette: [
       { hex: '#FFFDF8', name: 'Marfim' },
       { hex: '#F9F1D8', name: 'Manteiga' },
