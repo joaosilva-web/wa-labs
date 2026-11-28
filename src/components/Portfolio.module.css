@@ -469,9 +469,9 @@
   transform: scale(1.1);
 }
 
-/* anima o arco quando a seção Lighthouse é revelada */
-.lighthouseWrap[data-revealed] .ring {
-  animation: fillRing 1.4s var(--ease) var(--ring-delay, 0ms) both;
+/* anima o arco quando o próprio score é revelado */
+.score[data-revealed] .ring {
+  animation: fillRing 1.4s var(--ease) both;
 }
 
 @keyframes fillRing {
