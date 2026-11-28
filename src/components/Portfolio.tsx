@@ -49,6 +49,7 @@ export function Portfolio() {
           {portfolioProjects.map((project, i) => (
             <li
               key={project.title}
+              className={styles.item}
               data-reveal="up"
               style={{ '--reveal-delay': `${i * 120}ms` } as CSSProperties}
             >
@@ -164,7 +165,7 @@ export function Portfolio() {
                     <div className={styles.lighthouseWrap}>
                       <span className={styles.lighthouseLabel}>Lighthouse</span>
                       <div className={styles.scores}>
-                        {lighthouseKeys.map(({ key, label }) => {
+                        {lighthouseKeys.map(({ key, label }, ri) => {
                           const value = project.lighthouse![key]
                           return (
                             <div
@@ -174,7 +175,10 @@ export function Portfolio() {
                             >
                               <div
                                 className={styles.ring}
-                                style={{ '--score': value } as CSSProperties}
+                                style={{
+                                  '--score-final': value,
+                                  '--ring-delay': `${ri * 150}ms`,
+                                } as CSSProperties}
                               >
                                 <span className={styles.scoreValue}>{value}</span>
                               </div>
