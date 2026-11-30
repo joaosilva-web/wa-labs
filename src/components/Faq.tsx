@@ -54,7 +54,7 @@ export function Faq() {
                   data-roll: ativa o RollText no hover (via CSS selector
                   :is([data-roll]):is(:hover, :focus-visible) .char em RollText.module.css)
                 */}
-                <summary className={styles.summary} data-roll="" data-cursor="block">
+                <summary className={styles.summary} data-roll="">
                   <span className={styles.questionKanji} aria-hidden="true">問</span>
                   <span className={styles.question}>
                     <RollText>{item.q}</RollText>
