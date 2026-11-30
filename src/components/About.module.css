@@ -423,13 +423,9 @@
   overflow: visible;
 }
 
-/* Traços do 和 em --color-primary */
+/* Formas do 和 em --color-primary */
 .kanjiStrokes path {
-  fill: none;
-  stroke: var(--color-primary);
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  fill: var(--color-primary);
 }
 
 /* Leitura "WA · HARMONIA": aparece quando os traços terminam (--why 0.80→0.90) */

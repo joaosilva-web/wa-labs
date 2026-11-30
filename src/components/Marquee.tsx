@@ -16,7 +16,7 @@ type Props = {
  * Faixa infinita: duas cópias idênticas e um translateX de 0 → -50% em loop (emenda sem salto).
  * O scroll acelera e inverte o sentido (useMarqueeScroll). A faixa é decorativa.
  */
-export function Marquee({ items, separator = <WaMark weight={5} />, label }: Props) {
+export function Marquee({ items, separator = <WaMark />, label }: Props) {
   const trackRef = useRef<HTMLDivElement>(null)
   const reduced = useMediaQuery(REDUCED_MOTION)
   useMarqueeScroll(trackRef, { enabled: !reduced })

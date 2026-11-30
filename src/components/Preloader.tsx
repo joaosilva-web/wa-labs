@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { KANJI_TRANSFORM, LOGO_PILL, LOGO_VIEWBOX } from '../assets/logoStrokes'
+import { LOGO_VIEWBOX } from '../assets/logoStrokes'
 import { useLoader } from '../context/LoaderContext'
 import { heroReel, preloader as copy } from '../data/content'
 import { lenis } from '../lenis'
@@ -77,7 +77,6 @@ export function Preloader({ findTarget = findHeroPill, theme = 'default' }: Prel
   const logoRef = useRef<HTMLDivElement>(null)
   const digitsRef = useRef<(HTMLSpanElement | null)[]>([])
   const barRef = useRef<HTMLSpanElement>(null)
-  const pillRef = useRef<SVGPathElement>(null)
   const kanjiRef = useRef<KanjiStrokesHandle>(null)
 
   useEffect(() => {
@@ -105,17 +104,9 @@ export function Preloader({ findTarget = findHeroPill, theme = 'default' }: Prel
       lenis?.start()
     }
 
-    // ----- traços: comprimento real de cada path -----
+    // ----- estado inicial dos paths -----
     const drawn = mode === 'full'
-    const pill = pillRef.current
-    if (!pill) return
-    const pillLen = pill.getTotalLength()
-    pill.style.strokeDasharray = `${pillLen}`
-    pill.style.strokeDashoffset = drawn ? `${pillLen}` : '0'
-    // linecap round desenha um ponto mesmo com traço de tamanho 0: esconde até começar
-    pill.style.opacity = drawn ? '0' : '1'
     kanjiRef.current?.init(drawn ? 'full' : 'quick')
-    if (!drawn) root.style.setProperty('--fill', '1')
 
     // ----- progresso real -----
     const tasks = loadingTasks()
@@ -157,12 +148,8 @@ export function Preloader({ findTarget = findHeroPill, theme = 'default' }: Prel
       if (barRef.current) barRef.current.style.transform = `scaleX(${value / 100})`
       if (!drawn) return
 
-      // 0–15%: pílula · 15–95%: 8 traços, uma fatia cada · 95–100%: preenchimento
-      const pillF = clamp01(value / 15)
-      pill.style.strokeDashoffset = `${pillLen * (1 - pillF)}`
-      pill.style.opacity = pillF > 0 ? '1' : '0'
-      kanjiRef.current?.drawTo(clamp01((value - 15) / 80))
-      root.style.setProperty('--fill', String(clamp01((value - 95) / 5)))
+      // 0–100%: 8 formas reveladas sequencialmente da esquerda para a direita
+      kanjiRef.current?.drawTo(clamp01(value / 100))
     }
 
     const finishAll = () => {
@@ -261,10 +248,7 @@ export function Preloader({ findTarget = findHeroPill, theme = 'default' }: Prel
 
       <div ref={logoRef} className={styles.logo} aria-hidden="true">
         <svg viewBox={`0 0 ${LOGO_VIEWBOX.width} ${LOGO_VIEWBOX.height}`} className={styles.svg}>
-          <path ref={pillRef} d={LOGO_PILL} className={styles.pill} data-stroke="pill" />
-          <g transform={KANJI_TRANSFORM} className={styles.kanji}>
-            <KanjiStrokes ref={kanjiRef} />
-          </g>
+          <KanjiStrokes ref={kanjiRef} />
         </svg>
       </div>
 

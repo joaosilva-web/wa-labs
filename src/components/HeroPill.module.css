@@ -9,7 +9,7 @@
   display: inline-block;
   flex: none;
   height: var(--pill-h);
-  aspect-ratio: 2.2;
+  aspect-ratio: 594 / 416; /* proporção do logotipo v2 */
   vertical-align: -0.06em;
   font-variation-settings: normal;
 }
