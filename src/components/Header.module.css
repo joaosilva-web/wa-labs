@@ -146,17 +146,6 @@
   scale: 0.88;
 }
 
-/* no tom verde o quadradinho do logo vira escuro, senão some */
-.brand :global(a) > :first-child {
-  transition:
-    background-color 0.3s var(--ease),
-    color 0.3s var(--ease);
-}
-
-.header[data-tone='primary'] .brand :global(a) > :first-child {
-  background: var(--color-inverse-bg);
-  color: var(--color-inverse-text);
-}
 
 /* ---------- nav ---------- */
 .nav {

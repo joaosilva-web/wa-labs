@@ -370,7 +370,7 @@ export function About() {
                 </g>
               </svg>
               <svg
-                viewBox="0 0 100 100"
+                viewBox="0 0 594 416"
                 className={styles.kanjiSvg}
                 aria-hidden="true"
                 focusable="false"

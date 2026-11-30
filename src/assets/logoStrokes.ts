@@ -1,33 +1,31 @@
-/*
- * Traços do logo 和 usados no preloader.
+/**
+ * Caminhos do logotipo 和 (versão v2 — formas preenchidas, proporção 594 × 416).
  *
- * PLACEHOLDER: estes paths são uma versão simples e geométrica. O logo final vai ser
- * desenhado à mão. Ao exportar o SVG final:
- *   - UM <path> POR TRAÇO, na ORDEM DE ESCRITA (é a ordem em que eles se desenham);
- *   - traços como linhas (stroke), não contornos preenchidos, pra o stroke-dashoffset funcionar;
- *   - mantenha o viewBox com a proporção da pílula da hero (2.2 : 1), ou ajuste LOGO_VIEWBOX.
- * Depois é só trocar as strings abaixo — o Preloader não precisa mudar.
+ * Para trocar o logo novamente:
+ *   - 8 paths preenchidos (<path d="..."/>), na ordem de leitura visual;
+ *   - atualize LOGO_VIEWBOX com as dimensões do viewBox do SVG exportado;
+ *   - Preloader, WaMark e KanjiStrokes usam esses dados automaticamente.
  */
 
-/** Proporção 2.2 : 1, igual à pílula da hero (o logo encolhe e encaixa nela na saída). */
-export const LOGO_VIEWBOX = { width: 213, height: 100 }
+/** Dimensões do viewBox do logotipo v2. */
+export const LOGO_VIEWBOX = { width: 594, height: 416 }
 
-/** Pílula em volta: começa no topo esquerdo e corre no sentido horário. */
-export const LOGO_PILL = 'M 50 3 H 163 A 47 47 0 0 1 163 97 H 50 A 47 47 0 0 1 50 3 Z'
-
-/** Posição do 和 (desenhado numa caixa 100×100) dentro da pílula. */
-export const KANJI_TRANSFORM = 'translate(71.5 15) scale(0.7)'
-
-/** Os 8 traços do 和, na ordem de escrita (caixa 100×100). */
+/** Os 8 caminhos preenchidos do 和, na ordem de leitura visual. */
 export const KANJI_STROKES: string[] = [
-  // 禾
-  'M 42 9 Q 30 15 12 18', // 1. ノ curto no topo
-  'M 8 35 L 48 35', // 2. 一 horizontal
-  'M 28 19 L 28 94', // 3. 丨 vertical
-  'M 27 41 Q 20 62 5 77', // 4. ノ para a esquerda
-  'M 30 47 Q 38 55 47 62', // 5. 丶 para a direita
-  // 口
-  'M 58 38 L 59 84', // 6. 丨 esquerdo
-  'M 58 38 L 93 38 L 91 84', // 7. 𠃍 topo + lado direito
-  'M 60 81 L 91 81', // 8. 一 base
+  // 1. topo esquerdo — traço diagonal / cabeça
+  'M33.452 71.7946C34.1432 70.9407 35.003 70.2383 35.9776 69.7312L108.5 32C108.5 32 167 4.50347e-07 181 7.94729e-08C183.699 7.98302e-09 271.362 6.51105e-08 288.947 7.73088e-08C290.399 7.8316e-08 291.325 1.49836 290.728 2.82197L272.997 42.1516C267.825 53.624 256.409 61 243.825 61H204C202.895 61 202 61.8954 202 63V79C202 80.1046 201.105 81 200 81H30.1922C28.5098 81 27.5792 79.0492 28.6377 77.7416L33.452 71.7946Z',
+  // 2. segunda horizontal
+  'M41.1285 128.184C44.7887 122.459 51.1052 118.984 57.9002 118.957L298.171 118.011C299.552 118.006 300.523 119.367 300.067 120.67L286.05 160.812C281.831 172.893 270.413 180.968 257.616 180.921L11.6365 180.013C10.0598 180.008 9.10954 178.265 9.95888 176.936L41.1285 128.184Z',
+  // 3. vertical central esquerda
+  'M124 63H202V338C202 381.078 167.078 416 124 416V63Z',
+  // 4. diagonal esquerda para baixo
+  'M62 250.5L107 182L99.5 179H125V266.5L123 263.5L102 296.5L82.9759 325.537C77.0626 334.562 66.9992 340 56.2091 340H0L62 250.5Z',
+  // 5. diagonal direita para baixo
+  'M216 207H228.425C237.14 207 245.523 210.347 251.842 216.35L272 235.5L297.127 259.55C303.433 265.586 307 273.937 307 282.667V359L262 313.5L218.882 270.382C218.632 270.132 218.453 269.82 218.362 269.477L216.066 260.75C216.022 260.584 216 260.413 216 260.241V207Z',
+  // 6. vertical direita — lateral esquerda do quadrado
+  'M324 94C324 70.804 342.804 52 366 52H394V359H324V94Z',
+  // 7. topo + lateral direita do quadrado (∩)
+  'M371 52H552C575.196 52 594 70.804 594 94V297C594 331.242 566.242 359 532 359H522V114H400C400 114 395.249 115.453 392.5 117C389.751 118.547 384.938 123 384.938 123V114H371V52Z',
+  // 8. base do quadrado
+  'M368 298H448H507C507 298 514.995 296.12 519 293C523.005 289.88 528 278.5 528 278.5V359H368V298Z',
 ]

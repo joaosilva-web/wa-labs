@@ -12,11 +12,6 @@
   --line: color-mix(in srgb, var(--color-on-primary) 20%, transparent);
 }
 
-/* o quadradinho do logo vira escuro sobre o verde */
-.footer :global(.logo) :global([class*="mark"]) {
-  background: var(--color-inverse-bg);
-  color: var(--color-inverse-text);
-}
 
 .inner {
   padding-block: var(--space-16) var(--space-12);
