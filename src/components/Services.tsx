@@ -52,7 +52,7 @@ export function Services() {
               <a
                 href={copy.href}
                 className={styles.row}
-                data-cursor="block"
+                data-cursor="hover"
                 onPointerEnter={() => setActive(i)}
                 onFocus={() => setActive(i)}
               >
