@@ -142,10 +142,10 @@
 }
 
 .title {
-  /* ~10.5em = largura da linha 1 ("Software" + pílula + "feito");
-     a folga é pra "feito" engordar com o cursor sem encostar na borda */
+  /* ~13.5em = largura da linha 1 ("Marca" + pílula + "e tecnologia");
+     a folga é pra "e tecnologia" engordar com o cursor sem encostar na borda */
   /* largura (vw) E altura (svh) da tela; o cqi garante que a linha 1 nunca estoura */
-  font-size: min(clamp(2.75rem, min(9vw, 11.5svh), 10rem), 100cqi / 11.2);
+  font-size: min(clamp(2.75rem, min(9vw, 11.5svh), 10rem), 100cqi / 14);
   line-height: 0.95;
   letter-spacing: -0.045em;
   font-weight: 200;
@@ -320,7 +320,7 @@
   }
 
   .title {
-    font-size: min(clamp(2.75rem, min(9vw, 11.5svh), 10rem), 100cqi / 10.9);
+    font-size: min(clamp(2.75rem, min(9vw, 11.5svh), 10rem), 100cqi / 13.5);
   }
 
   .vertical {
@@ -361,7 +361,8 @@
 
   .title {
     /* sem a pílula, a linha 1 fica mais curta */
-    font-size: min(clamp(2.75rem, min(9vw, 11.5svh), 10rem), 100cqi / 9);
+    /* sem a pílula, a linha 1 fica "Marca  e tecnologia" ≈ 11.85em */
+    font-size: min(clamp(2.75rem, min(9vw, 11.5svh), 10rem), 100cqi / 12);
   }
 }
 

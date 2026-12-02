@@ -45,9 +45,9 @@ const heroTitle: TitleLine[] = [
   {
     align: 'start',
     segments: [
-      { text: 'Software', weight: 'heavy' },
+      { text: 'Marca', weight: 'heavy' },
       { pill: true },
-      { text: 'feito', weight: 'light' },
+      { text: 'e tecnologia', weight: 'light' },
     ],
   },
   {
@@ -58,7 +58,7 @@ const heroTitle: TitleLine[] = [
   },
   {
     align: 'end',
-    segments: [{ text: 'com você.', weight: 'heavy' }],
+    segments: [{ text: 'com o seu negócio.', weight: 'heavy' }],
   },
 ]
 
@@ -84,11 +84,11 @@ export const hero = {
   intro: 'Wa Labs — estúdio de sites, sistemas web e apps mobile em Maringá',
   verticalLabel: '調和 — 開発', // harmonia — desenvolvimento
   /** Frase lida por leitores de tela (o título visual é quebrado em pedaços). */
-  titleLabel: 'Software feito em harmonia com você.',
+  titleLabel: 'Marca e tecnologia em harmonia com o seu negócio.',
   title: heroTitle,
   pillBadgePrefix: '和',
   disciplines: '(Design · Código · Web · Mobile)',
-  subtitle: 'Sites, sistemas e apps sob medida — do primeiro rascunho ao deploy, sem pular etapa.',
+  subtitle: 'Marca, sites, sistemas e apps sob medida — do primeiro rascunho ao deploy, sem pular etapa.',
   primaryCta: { label: 'Começar um projeto', href: '#contato' },
   secondaryCta: { label: 'Ver serviços', href: '#servicos' },
   scrollLabel: 'Scroll',
