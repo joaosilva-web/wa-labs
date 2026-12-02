@@ -38,8 +38,8 @@ export function PainelApp() {
     }
     supabase
       .from('admins')
-      .select('id', { count: 'exact', head: true })
-      .eq('id', session.user.id)
+      .select('email', { count: 'exact', head: true })
+      .eq('email', session.user.email ?? '')
       .then(({ count }) => setIsAdmin((count ?? 0) > 0))
   }, [session])
 
