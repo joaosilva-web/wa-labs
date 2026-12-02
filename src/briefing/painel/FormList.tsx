@@ -3,6 +3,8 @@ import { Button } from '../../components/Button'
 import { listForms, type DbForm, type FormStatus } from '../supabase'
 import styles from './Painel.module.css'
 
+const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? window.location.origin
+
 interface Props {
   onSelect: (id: string) => void
   onNew: () => void
@@ -42,11 +44,7 @@ export function FormList({ onSelect, onNew }: Props) {
       ) : (
         <div className={styles.formList}>
           {forms.map((f) => (
-            <button
-              key={f.id}
-              className={styles.formCard}
-              onClick={() => onSelect(f.id)}
-            >
+            <div key={f.id} className={styles.formCard} onClick={() => onSelect(f.id)}>
               <div className={styles.formCardBody}>
                 <p className={styles.formCardTitle}>{f.title}</p>
                 <p className={styles.formCardMeta}>
@@ -56,12 +54,33 @@ export function FormList({ onSelect, onNew }: Props) {
                   {new Date(f.updated_at).toLocaleDateString('pt-BR')}
                 </p>
               </div>
+              <div className={styles.formCardActions} onClick={(e) => e.stopPropagation()}>
+                <CopyLinkButton slug={f.slug} />
+              </div>
               <StatusBadge status={f.status} />
-            </button>
+            </div>
           ))}
         </div>
       )}
     </div>
+  )
+}
+
+function CopyLinkButton({ slug }: { slug: string }) {
+  const [copied, setCopied] = useState(false)
+  const url = `${SITE_URL}/briefing/${slug}`
+
+  function copy() {
+    navigator.clipboard.writeText(url).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    })
+  }
+
+  return (
+    <button className={styles.copyBtn} onClick={copy} title={url}>
+      {copied ? '✓ Copiado' : '⎘ Copiar link'}
+    </button>
   )
 }
 
