@@ -50,6 +50,8 @@ export default defineConfig(({ mode }) => {
         input: {
           main: 'index.html',
           links: 'links.html',
+          briefing: 'briefing.html',
+          painel: 'painel.html',
         },
       },
     },
