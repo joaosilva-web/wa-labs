@@ -99,6 +99,7 @@ export function PainelApp() {
           <FormList
             onSelect={(id) => setScreen({ name: 'editor', formId: id })}
             onNew={() => setScreen({ name: 'editor', formId: null })}
+            onViewResponses={(id) => setScreen({ name: 'responses', formId: id })}
           />
         </>
       )}
