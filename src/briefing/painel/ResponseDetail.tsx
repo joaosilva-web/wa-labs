@@ -16,12 +16,69 @@ const STATUS_OPTIONS: { value: SubmissionStatus; label: string }[] = [
   { value: 'arquivada', label: 'Arquivada' },
 ]
 
+const IMAGE_EXTS = new Set(['jpg', 'jpeg', 'png', 'gif', 'webp', 'avif'])
+
+function isImage(path: string) {
+  const ext = path.split('.').pop()?.toLowerCase() ?? ''
+  return IMAGE_EXTS.has(ext)
+}
+
+function buildPrompt(schema: BriefingSchema, answers: Record<string, unknown>, date: string): string {
+  const lines: string[] = [
+    `Briefing recebido: ${schema.title}`,
+    `Data: ${date}`,
+    '',
+    'Leia as respostas abaixo e me ajude a entender o perfil deste lead e quais são as melhores decisões para o projeto.',
+    '',
+  ]
+
+  for (const page of schema.pages ?? []) {
+    const visible = page.questions.filter((q) => {
+      const v = answers[q.id]
+      return v !== undefined && v !== null && v !== ''
+    })
+    if (visible.length === 0) continue
+
+    lines.push(`## ${page.title}`, '')
+
+    for (const q of visible) {
+      const v = answers[q.id]
+      let display: string
+
+      if (Array.isArray(v)) {
+        if (v.length > 0 && typeof v[0] === 'string' && v[0].includes('/')) {
+          // arquivo — mostrar nomes dos arquivos
+          display = (v as string[]).map((p) => p.split('/').pop()).join(', ')
+        } else {
+          const labels = (v as string[]).map((val) => {
+            const opt = q.options?.find((o) => o.value === val)
+            return opt?.label ?? val
+          })
+          display = labels.join(', ')
+        }
+      } else if (typeof v === 'string' && q.options) {
+        const opt = q.options.find((o) => o.value === v)
+        display = opt?.label ?? v
+      } else {
+        display = String(v)
+      }
+
+      lines.push(`**${q.title}:** ${display}`)
+    }
+
+    lines.push('')
+  }
+
+  return lines.join('\n')
+}
+
 export function ResponseDetail({ submissionId, onBack }: Props) {
   const [sub, setSub] = useState<DbSubmission | null>(null)
   const [notes, setNotes] = useState('')
   const [status, setStatus] = useState<SubmissionStatus>('nova')
   const [saving, setSaving] = useState(false)
   const [saveMsg, setSaveMsg] = useState('')
+  const [copied, setCopied] = useState(false)
 
   useEffect(() => {
     getSubmission(submissionId).then(({ data }) => {
@@ -40,6 +97,18 @@ export function ResponseDetail({ submissionId, onBack }: Props) {
     setSaving(false)
     setSaveMsg('Salvo.')
     setTimeout(() => setSaveMsg(''), 2000)
+  }
+
+  function handleCopyPrompt() {
+    if (!sub) return
+    const schema = sub.schema_snapshot as BriefingSchema
+    const answers = sub.answers as Record<string, unknown>
+    const date = new Date(sub.created_at).toLocaleString('pt-BR')
+    const text = buildPrompt(schema, answers, date)
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2500)
+    })
   }
 
   if (!sub) {
@@ -62,6 +131,9 @@ export function ResponseDetail({ submissionId, onBack }: Props) {
           Resposta · {new Date(sub.created_at).toLocaleString('pt-BR')}
         </span>
         <div className={styles.topbarActions}>
+          <Button as="button" variant="ghost" onClick={handleCopyPrompt}>
+            {copied ? '✓ Copiado!' : '⎘ Copiar prompt'}
+          </Button>
           <Button as="button" variant="ghost" onClick={() => window.print()}>Imprimir</Button>
         </div>
       </div>
@@ -85,7 +157,6 @@ export function ResponseDetail({ submissionId, onBack }: Props) {
                 </div>
               )
             }) ?? (
-              // Fallback if schema_snapshot is empty (old submissions)
               <div className={styles.detailSection}>
                 <p className={styles.detailSectionTitle}>Respostas brutas</p>
                 {Object.entries(answers)
@@ -142,40 +213,62 @@ export function ResponseDetail({ submissionId, onBack }: Props) {
 }
 
 function AnswerValue({ question, value }: { question: Question; value: unknown }) {
-  const [urls, setUrls] = useState<Record<string, string>>({})
+  const [fileUrls, setFileUrls] = useState<Record<string, string>>({})
+  const [urlError, setUrlError] = useState(false)
+
+  const paths = question.type === 'arquivo' && Array.isArray(value) ? value as string[] : []
 
   useEffect(() => {
-    if (question.type !== 'arquivo') return
-    if (!Array.isArray(value) || value.length === 0) return
-    const paths = value as string[]
+    if (paths.length === 0) return
     Promise.all(
-      paths.map((p) => getSignedUrl(p).then(({ data }) => ({ p, url: data?.signedUrl ?? '' })))
+      paths.map((p) => getSignedUrl(p).then(({ data, error }) => ({ p, url: data?.signedUrl ?? '', error })))
     ).then((results) => {
       const map: Record<string, string> = {}
-      for (const { p, url } of results) map[p] = url
-      setUrls(map)
+      let hasError = false
+      for (const { p, url, error } of results) {
+        if (error || !url) { hasError = true; continue }
+        map[p] = url
+      }
+      setFileUrls(map)
+      if (hasError) setUrlError(true)
     })
-  }, [question.type, value])
+  }, [paths.join(',')])
 
-  if (value === undefined || value === null || value === '') {
+  if (value === undefined || value === null || value === '' || (Array.isArray(value) && value.length === 0)) {
     return <p className={`${styles.detailA} ${styles.detailEmpty}`}>Não respondido</p>
   }
 
-  if (question.type === 'arquivo' && Array.isArray(value)) {
+  if (question.type === 'arquivo' && paths.length > 0) {
     return (
-      <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
-        {(value as string[]).map((path) => (
-          <li key={path}>
-            {urls[path] ? (
-              <a href={urls[path]} target="_blank" rel="noreferrer" style={{ color: 'var(--color-primary)', fontSize: 'var(--text-sm)' }}>
-                {path.split('/').pop()}
-              </a>
-            ) : (
-              <span style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-sm)' }}>{path.split('/').pop()}</span>
-            )}
-          </li>
-        ))}
-      </ul>
+      <div className={styles.fileList}>
+        {urlError && (
+          <p className={styles.fileError}>
+            Não foi possível carregar os arquivos. Verifique as políticas de storage no Supabase.
+          </p>
+        )}
+        {paths.map((path) => {
+          const url = fileUrls[path]
+          const name = path.split('/').pop() ?? path
+          const img = isImage(path)
+
+          return (
+            <div key={path} className={styles.fileItem}>
+              {img && url && (
+                <a href={url} target="_blank" rel="noreferrer">
+                  <img src={url} alt={name} className={styles.fileThumb} />
+                </a>
+              )}
+              {url ? (
+                <a href={url} target="_blank" rel="noreferrer" className={styles.fileLink}>
+                  {name}
+                </a>
+              ) : (
+                <span className={styles.fileLinkMuted}>{name} {!urlError && '(carregando…)'}</span>
+              )}
+            </div>
+          )
+        })}
+      </div>
     )
   }
 
