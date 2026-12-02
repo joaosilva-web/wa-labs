@@ -1,9 +1,9 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/briefing/:slug", "destination": "/briefing.html" },
-    { "source": "/painel/:path*", "destination": "/painel.html" },
-    { "source": "/painel", "destination": "/painel.html" }
+    { "source": "/briefing/:slug", "destination": "/briefing" },
+    { "source": "/painel/:path*", "destination": "/painel" },
+    { "source": "/painel", "destination": "/painel" }
   ],
   "headers": [
     {
