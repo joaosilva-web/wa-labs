@@ -8,11 +8,12 @@ const SITE_URL = (import.meta.env.VITE_SITE_URL as string | undefined) ?? window
 interface Props {
   onSelect: (id: string) => void
   onNew: () => void
+  onViewResponses: (id: string) => void
 }
 
 type FormRow = Pick<DbForm, 'id' | 'slug' | 'title' | 'client_name' | 'status' | 'created_at' | 'updated_at'>
 
-export function FormList({ onSelect, onNew }: Props) {
+export function FormList({ onSelect, onNew, onViewResponses }: Props) {
   const [forms, setForms] = useState<FormRow[]>([])
   const [loading, setLoading] = useState(true)
 
@@ -45,19 +46,24 @@ export function FormList({ onSelect, onNew }: Props) {
         <div className={styles.formList}>
           {forms.map((f) => (
             <div key={f.id} className={styles.formCard} onClick={() => onSelect(f.id)}>
-              <div className={styles.formCardBody}>
-                <p className={styles.formCardTitle}>{f.title}</p>
-                <p className={styles.formCardMeta}>
-                  {f.client_name && <>{f.client_name} · </>}
-                  <span className={styles.slugChip}>{f.slug}</span>
-                  {' · '}
-                  {new Date(f.updated_at).toLocaleDateString('pt-BR')}
-                </p>
+              <div className={styles.formCardTop}>
+                <div className={styles.formCardBody}>
+                  <p className={styles.formCardTitle}>{f.title}</p>
+                  <p className={styles.formCardMeta}>
+                    {f.client_name && <>{f.client_name} · </>}
+                    <span className={styles.slugChip}>{f.slug}</span>
+                    {' · '}
+                    {new Date(f.updated_at).toLocaleDateString('pt-BR')}
+                  </p>
+                </div>
+                <StatusBadge status={f.status} />
               </div>
-              <div className={styles.formCardActions} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.formCardFooter} onClick={(e) => e.stopPropagation()}>
+                <button className={styles.cardAction} onClick={() => onViewResponses(f.id)}>
+                  Ver respostas →
+                </button>
                 <CopyLinkButton slug={f.slug} />
               </div>
-              <StatusBadge status={f.status} />
             </div>
           ))}
         </div>
@@ -78,7 +84,7 @@ function CopyLinkButton({ slug }: { slug: string }) {
   }
 
   return (
-    <button className={styles.copyBtn} onClick={copy} title={url}>
+    <button className={styles.cardAction} onClick={copy} title={url}>
       {copied ? '✓ Copiado' : '⎘ Copiar link'}
     </button>
   )

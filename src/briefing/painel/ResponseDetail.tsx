@@ -131,10 +131,10 @@ export function ResponseDetail({ submissionId, onBack }: Props) {
           Resposta · {new Date(sub.created_at).toLocaleString('pt-BR')}
         </span>
         <div className={styles.topbarActions}>
-          <Button as="button" variant="ghost" onClick={handleCopyPrompt}>
+          <button className={styles.topbarBtn} onClick={handleCopyPrompt}>
             {copied ? '✓ Copiado!' : '⎘ Copiar prompt'}
-          </Button>
-          <Button as="button" variant="ghost" onClick={() => window.print()}>Imprimir</Button>
+          </button>
+          <button className={styles.topbarBtn} onClick={() => window.print()}>Imprimir</button>
         </div>
       </div>
 
