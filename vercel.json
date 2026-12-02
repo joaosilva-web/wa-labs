@@ -1,5 +1,10 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/briefing/:slug", "destination": "/briefing.html" },
+    { "source": "/painel/:path*", "destination": "/painel.html" },
+    { "source": "/painel", "destination": "/painel.html" }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

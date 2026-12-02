@@ -76,6 +76,7 @@ export interface BriefingSchema {
 // ─── Problemas do parser ──────────────────────────────────────────────────────
 
 export interface Issue {
-  line: number
+  line?: number
   message: string
+  severity: 'error' | 'warning'
 }

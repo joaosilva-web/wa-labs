@@ -2,10 +2,8 @@ import {
   FIELD_TYPES,
   FORMAT_VERSION,
   type BriefingSchema,
-  type Condition,
   type FieldType,
   type Issue,
-  type Option,
   type Page,
   type Question,
 } from './types'
@@ -16,6 +14,8 @@ export interface ParseResult {
   schema?: BriefingSchema
   errors: Issue[]
   warnings: Issue[]
+  /** Erros + avisos em ordem de linha, com severity preenchido */
+  issues: Issue[]
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -50,10 +50,10 @@ interface ParseState {
 }
 
 function err(state: ParseState, line: number, message: string) {
-  state.errors.push({ line, message })
+  state.errors.push({ line, message, severity: 'error' })
 }
 function warn(state: ParseState, line: number, message: string) {
-  state.warnings.push({ line, message })
+  state.warnings.push({ line, message, severity: 'warning' })
 }
 
 function uniqueId(base: string, used: Set<string>): string {
@@ -393,7 +393,8 @@ export function parseBriefing(text: string): ParseResult {
   }
 
   if (state.errors.length > 0) {
-    return { errors: state.errors, warnings: state.warnings }
+    const issues = [...state.errors, ...state.warnings].sort((a, b) => (a.line ?? 0) - (b.line ?? 0))
+    return { errors: state.errors, warnings: state.warnings, issues }
   }
 
   // Limpar propriedades internas do parser antes de retornar
@@ -414,7 +415,8 @@ export function parseBriefing(text: string): ParseResult {
     })),
   }
 
-  return { schema, errors: [], warnings: state.warnings }
+  const issues = state.warnings.slice()
+  return { schema, errors: [], warnings: state.warnings, issues }
 }
 
 // Augment Question with internal parser fields (not part of public types)
