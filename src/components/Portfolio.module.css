@@ -54,6 +54,7 @@
 
   display: grid;
   grid-template-columns: 46% 1fr;
+  max-height: 90vh;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   overflow: hidden;
@@ -525,6 +526,9 @@
 
   .card {
     grid-template-columns: 1fr;
+    /* empilhado: cover fixa, conteúdo rola dentro do card */
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
   }
 
   .cover {
@@ -534,6 +538,8 @@
 
   .cardInner {
     padding: var(--space-6);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .details {
