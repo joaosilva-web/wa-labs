@@ -389,6 +389,39 @@ export const portfolioSection = {
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    kanji: '冠',
+    reading: 'Kanmuri',
+    meaning: 'Coroa',
+    title: 'Marlon Mello',
+    description:
+      'Marca pessoal e site-portfólio para modelo de São Paulo. ' +
+      'Ícone de coroa neo-tribal, assinatura própria e um site editorial com highlights, ' +
+      'timeline de desfiles, bio e medidas — em preto, laranja-sangue e tipografia condensada.',
+    tags: ['Branding', 'Site'],
+    href: 'https://marlon-mello.vercel.app/',
+    year: 2026,
+    image: '/images/portfolio/capa-marlon-mello.png',
+    palette: [
+      { hex: '#0E0E0E', name: 'Tinta' },
+      { hex: '#FF4D1A', name: 'Sangue' },
+      { hex: '#FF8A3D', name: 'Tangerina' },
+      { hex: '#C2410C', name: 'Ferrugem' },
+      { hex: '#EFE9E1', name: 'Papel' },
+    ],
+    typography: [
+      { name: 'Anton', role: 'Títulos' },
+      { name: 'Inter', role: 'Corpo' },
+      { name: 'JetBrains Mono', role: 'Labels' },
+    ],
+    scope: [
+      'Identidade visual',
+      'Ícone e assinatura',
+      'UX/UI',
+      'Desenvolvimento',
+    ],
+    lighthouse: { performance: 73, accessibility: 100, bestPractices: 100, seo: 100 },
+  },
+  {
     kanji: '衣',
     reading: 'Koromo',
     meaning: 'Vestimenta',
