@@ -157,7 +157,7 @@ export function Hero() {
     <section id="top" ref={wrapperRef} className={styles.hero} data-tone="light">
       <div ref={stickyRef} className={styles.sticky} data-revealed={isDone || undefined}>
         <LineSpiral
-          colors={['#333333']}
+          colors={['#aacf53']}
           lines={6}
           layers={2}
           twist={1}
