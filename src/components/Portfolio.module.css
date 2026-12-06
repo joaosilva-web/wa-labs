@@ -155,6 +155,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  min-height: 0;        /* permite que o item de grid encolha → ativa overflow-y */
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
