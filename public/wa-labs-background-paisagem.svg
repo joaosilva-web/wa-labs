@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160">
+<defs>
+<symbol id="wa" viewBox="0 0 594 416" overflow="visible">
+<g fill="#333333">
+<path d="M33.452 71.7946C34.1432 70.9407 35.003 70.2383 35.9776 69.7312L108.5 32C108.5 32 167 4.50347e-07 181 7.94729e-08C183.699 7.98302e-09 271.362 6.51105e-08 288.947 7.73088e-08C290.399 7.8316e-08 291.325 1.49836 290.728 2.82197L272.997 42.1516C267.825 53.624 256.409 61 243.825 61H204C202.895 61 202 61.8954 202 63V79C202 80.1046 201.105 81 200 81H30.1922C28.5098 81 27.5792 79.0492 28.6377 77.7416L33.452 71.7946Z"/>
+<path d="M41.1285 128.184C44.7887 122.459 51.1052 118.984 57.9002 118.957L298.171 118.011C299.552 118.006 300.523 119.367 300.067 120.67L286.05 160.812C281.831 172.893 270.413 180.968 257.616 180.921L11.6365 180.013C10.0598 180.008 9.10954 178.265 9.95888 176.936L41.1285 128.184Z"/>
+<path d="M124 63H202V338C202 381.078 167.078 416 124 416V63Z"/>
+<path d="M62 250.5L107 182L99.5 179H125V266.5L123 263.5L102 296.5L82.9759 325.537C77.0626 334.562 66.9992 340 56.2091 340H0L62 250.5Z"/>
+<path d="M216 207H228.425C237.14 207 245.523 210.347 251.842 216.35L272 235.5L297.127 259.55C303.433 265.586 307 273.937 307 282.667V359L262 313.5L218.882 270.382C218.632 270.132 218.453 269.82 218.362 269.477L216.066 260.75C216.022 260.584 216 260.413 216 260.241V207Z"/>
+<path d="M324 94C324 70.804 342.804 52 366 52H394V359H324V94Z"/>
+<path d="M371 52H552C575.196 52 594 70.804 594 94V297C594 331.242 566.242 359 532 359H522V114H400C400 114 395.249 115.453 392.5 117C389.751 118.547 384.938 123 384.938 123V114H371V52Z"/>
+<path d="M368 298H448H507C507 298 514.995 296.12 519 293C523.005 289.88 528 278.5 528 278.5V359H368V298Z"/>
+</g></symbol>
+<clipPath id="c"><rect width="3840" height="2160"/></clipPath>
+</defs>
+<rect width="3840" height="2160" fill="#AACF53"/>
+<g clip-path="url(#c)">
+<use href="#wa" width="992.7" height="695.2" transform="translate(2893.1 335.3) rotate(-12) translate(-496.4 -347.6)"/>
+<use href="#wa" width="999.5" height="700.0" transform="translate(2049.8 1518.6) rotate(-12) translate(-499.8 -350.0)"/>
+<use href="#wa" width="672.3" height="470.8" transform="translate(151.9 1992.0) rotate(0) translate(-336.1 -235.4)"/>
+<use href="#wa" width="647.2" height="453.3" transform="translate(835.9 855.9) rotate(-90) translate(-323.6 -226.6)"/>
+<use href="#wa" width="671.2" height="470.1" transform="translate(3592.7 1782.3) rotate(0) translate(-335.6 -235.0)"/>
+<use href="#wa" width="680.1" height="476.3" transform="translate(1616.9 184.3) rotate(90) translate(-340.0 -238.1)"/>
+<use href="#wa" width="360.3" height="252.3" transform="translate(943.7 2102.5) rotate(-22) translate(-180.1 -126.2)"/>
+<use href="#wa" width="388.6" height="272.1" transform="translate(3647.0 1009.4) rotate(180) translate(-194.3 -136.1)"/>
+<use href="#wa" width="403.1" height="282.3" transform="translate(137.4 1149.7) rotate(0) translate(-201.6 -141.2)"/>
+<use href="#wa" width="395.8" height="277.2" transform="translate(397.5 197.1) rotate(0) translate(-197.9 -138.6)"/>
+<use href="#wa" width="428.8" height="300.3" transform="translate(970.9 64.7) rotate(-90) translate(-214.4 -150.2)"/>
+<use href="#wa" width="395.9" height="277.3" transform="translate(2974.4 1200.0) rotate(135) translate(-198.0 -138.6)"/>
+<use href="#wa" width="404.7" height="283.4" transform="translate(1082.8 1522.7) rotate(0) translate(-202.3 -141.7)"/>
+<use href="#wa" width="231.2" height="161.9" transform="translate(307.2 668.6) rotate(0) translate(-115.6 -81.0)"/>
+<use href="#wa" width="211.5" height="148.1" transform="translate(1595.2 894.0) rotate(-40) translate(-105.7 -74.1)"/>
+<use href="#wa" width="219.9" height="154.0" transform="translate(2830.4 2036.1) rotate(0) translate(-110.0 -77.0)"/>
+<use href="#wa" width="237.4" height="166.2" transform="translate(3748.1 208.4) rotate(-40) translate(-118.7 -83.1)"/>
+<use href="#wa" width="211.6" height="148.2" transform="translate(2116.9 560.4) rotate(90) translate(-105.8 -74.1)"/>
+<use href="#wa" width="212.0" height="148.5" transform="translate(2933.6 1719.1) rotate(0) translate(-106.0 -74.2)"/>
+<use href="#wa" width="220.5" height="154.5" transform="translate(2455.3 2097.8) rotate(0) translate(-110.3 -77.2)"/>
+<use href="#wa" width="123.6" height="86.5" transform="translate(3754.4 563.8) rotate(-40) translate(-61.8 -43.3)"/>
+<use href="#wa" width="139.7" height="97.8" transform="translate(369.3 1507.6) rotate(0) translate(-69.8 -48.9)"/>
+<use href="#wa" width="133.8" height="93.7" transform="translate(653.2 1413.0) rotate(90) translate(-66.9 -46.9)"/>
+<use href="#wa" width="122.3" height="85.7" transform="translate(2114.9 887.9) rotate(0) translate(-61.2 -42.8)"/>
+<use href="#wa" width="119.4" height="83.6" transform="translate(2098.3 210.7) rotate(0) translate(-59.7 -41.8)"/>
+<use href="#wa" width="119.3" height="83.5" transform="translate(104.2 1509.9) rotate(90) translate(-59.6 -41.8)"/>
+<use href="#wa" width="124.4" height="87.1" transform="translate(1351.9 1928.7) rotate(-22) translate(-62.2 -43.5)"/>
+</g></svg>
