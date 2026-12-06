@@ -181,7 +181,7 @@ export function Hero() {
           opacity={1}
           intro
           mouseStrength={1.6}
-          lightMode={false}
+          lightMode
           paused={!(spiralOn && isDone)}
           className={styles.spiral}
         />
