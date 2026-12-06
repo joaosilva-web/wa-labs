@@ -164,17 +164,17 @@ export function Hero() {
           speed={1}
           spin={0.2}
           streaks={0.85}
-          glow={0.35}
+          glow={0}
           mouseInteraction
           clickBurst
           colorSpread={1}
           colorSpeed={0.15}
           direction="clockwise"
-          thickness={1}
+          thickness={1.4}
           warp={0.5}
           depth={1}
           blur={0}
-          brightness={1}
+          brightness={1.2}
           grain={0}
           fade={0}
           variation={16}
