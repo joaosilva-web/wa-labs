@@ -150,10 +150,10 @@
 
 /* ---------- coluna de conteúdo ---------- */
 .cardInner {
-  padding: var(--space-8);
+  padding: var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: var(--space-6);
+  gap: var(--space-4);
   overflow: hidden;
 }
 
@@ -281,16 +281,16 @@
   font-size: var(--text-base);
   line-height: 1.65;
   color: var(--muted);
-  padding-top: var(--space-4);
+  padding-top: var(--space-3);
   border-top: 1px solid var(--line);
 }
 
-/* ---------- detalhes (3 colunas) ---------- */
+/* ---------- detalhes (3 ou 4 colunas — inclui Lighthouse se presente) ---------- */
 .details {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
-  padding-top: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-top: var(--space-4);
   border-top: 1px solid var(--line);
 }
 
@@ -404,28 +404,11 @@
   line-height: 1.4;
 }
 
-/* ---------- Lighthouse ---------- */
-.lighthouseWrap {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--line);
-  margin-top: auto; /* empurra pra baixo se houver espaço */
-}
-
-.lighthouseLabel {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--muted);
-}
-
+/* ---------- Lighthouse (dentro do grid .details como 4ª coluna) ---------- */
 .scores {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: var(--space-3);
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
 }
 
 .score {
@@ -536,13 +519,15 @@
     padding: var(--space-6);
   }
 
+  /* Mobile: 2×2 para os 4 blocos; Lighthouse no canto inferior direito */
   .details {
     grid-template-columns: 1fr 1fr;
-    row-gap: var(--space-6);
+    row-gap: var(--space-4);
   }
 
-  .detailBlock:last-child {
-    grid-column: 1 / -1;
+  /* Scores ocupa linha inteira quando lighthouse está em posição ímpar */
+  .scores {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 
@@ -551,12 +536,8 @@
     grid-template-columns: 1fr;
   }
 
-  .detailBlock:last-child {
-    grid-column: auto;
-  }
-
   .scores {
     grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4);
+    gap: var(--space-3);
   }
 }

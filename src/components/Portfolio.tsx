@@ -137,7 +137,7 @@ export function Portfolio() {
                     {project.description}
                   </p>
 
-                  {/* 5 · 6 · 7 — Paleta / Tipografia / Escopo (cada coluna individualmente) */}
+                  {/* 5 · 6 · 7 · 8 — Paleta / Tipografia / Escopo / Lighthouse (grid unificado) */}
                   <div className={styles.details}>
                     <div
                       className={styles.detailBlock}
@@ -191,45 +191,43 @@ export function Portfolio() {
                         ))}
                       </ul>
                     </div>
-                  </div>
 
-                  {/* 8 · 9 · 10 · 11 · 12 — Lighthouse (label + cada anel) */}
-                  {project.lighthouse && (
-                    <div className={styles.lighthouseWrap}>
-                      <span
-                        className={styles.lighthouseLabel}
+                    {/* Lighthouse — 4ª coluna do mesmo grid */}
+                    {project.lighthouse && (
+                      <div
+                        className={styles.detailBlock}
                         data-reveal="up"
-                        style={{ '--reveal-delay': '580ms', '--reveal-dist': '16px' } as CSSProperties}
+                        style={{ '--reveal-delay': '580ms', '--reveal-dist': '20px' } as CSSProperties}
                       >
-                        Lighthouse
-                      </span>
-                      <div className={styles.scores}>
-                        {lighthouseKeys.map(({ key, label }, ri) => {
-                          const value = project.lighthouse![key]
-                          return (
-                            <div
-                              key={key}
-                              className={styles.score}
-                              data-level={scoreLevel(value)}
-                              data-reveal="up"
-                              style={{
-                                '--reveal-delay': `${640 + ri * 70}ms`,
-                                '--reveal-dist': '16px',
-                              } as CSSProperties}
-                            >
+                        <span className={styles.detailLabel}>Lighthouse</span>
+                        <div className={styles.scores}>
+                          {lighthouseKeys.map(({ key, label }, ri) => {
+                            const value = project.lighthouse![key]
+                            return (
                               <div
-                                className={styles.ring}
-                                style={{ '--score-final': value } as CSSProperties}
+                                key={key}
+                                className={styles.score}
+                                data-level={scoreLevel(value)}
+                                data-reveal="up"
+                                style={{
+                                  '--reveal-delay': `${640 + ri * 70}ms`,
+                                  '--reveal-dist': '16px',
+                                } as CSSProperties}
                               >
-                                <span className={styles.scoreValue}>{value}</span>
+                                <div
+                                  className={styles.ring}
+                                  style={{ '--score-final': value } as CSSProperties}
+                                >
+                                  <span className={styles.scoreValue}>{value}</span>
+                                </div>
+                                <span className={styles.scoreKey}>{label}</span>
                               </div>
-                              <span className={styles.scoreKey}>{label}</span>
-                            </div>
-                          )
-                        })}
+                            )
+                          })}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
               </article>
             </li>
