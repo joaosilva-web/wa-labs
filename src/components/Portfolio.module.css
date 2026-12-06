@@ -71,9 +71,9 @@
     border-color: color-mix(in srgb, var(--color-inverse-text) 28%, transparent);
   }
 
-  /* Ziguezague: cards pares espelham a capa para a direita */
-  .item:nth-child(even) .cover {
-    order: 2;
+  /* Ziguezague: cards pares invertem as colunas — conteúdo sempre em 1fr */
+  .item:nth-child(even) .card {
+    grid-template-columns: 1fr 46%;
   }
 }
 
@@ -518,7 +518,6 @@
   .cover {
     min-height: unset;
     aspect-ratio: 16 / 9;
-    order: unset; /* cancela o ziguezague — capa sempre no topo */
   }
 
   .cardInner {
