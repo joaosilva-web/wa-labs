@@ -19,26 +19,33 @@ const pics = new Map<string, Promise<HTMLCanvasElement>>()
 function preloadReveal(src: string) {
   let p = pics.get(src)
   if (!p) {
-    p = new Promise<HTMLCanvasElement>((resolve, reject) => {
-      const pic = new Image()
-      pic.crossOrigin = 'anonymous'
-      pic.onload = () => {
-        const w = Math.min(pic.naturalWidth || 1920, 2048)
-        const h = Math.min(pic.naturalHeight || 1080, 2048)
+    p = (async () => {
+      // fetch + blob URL evita problemas de CORS/tainted canvas
+      const res = await fetch(src)
+      if (!res.ok) throw new Error(`fetch ${src}: ${res.status}`)
+      const blob = await res.blob()
+      const url = URL.createObjectURL(blob)
+      try {
+        const pic = await new Promise<HTMLImageElement>((resolve, reject) => {
+          const img = new Image()
+          img.onload = () => resolve(img)
+          img.onerror = reject
+          img.src = url
+        })
+        // rasteriza num canvas — SVG precisa disso para texImage2D
+        const W = 2048
+        const H = Math.round(W * (pic.naturalHeight || 1080) / (pic.naturalWidth || 1920))
         const oc = document.createElement('canvas')
-        oc.width = w
-        oc.height = h
+        oc.width = W
+        oc.height = H
         const ctx = oc.getContext('2d')!
-        ctx.drawImage(pic, 0, 0, w, h)
-        resolve(oc)
+        ctx.drawImage(pic, 0, 0, W, H)
+        return oc
+      } finally {
+        URL.revokeObjectURL(url)
       }
-      pic.onerror = () => {
-        console.warn('[RevealBlob] failed to load image:', src)
-        pics.delete(src)
-        reject()
-      }
-      pic.src = src
-    })
+    })()
+    p.catch(() => pics.delete(src))
     pics.set(src, p)
   }
   return p
