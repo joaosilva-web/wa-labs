@@ -3,18 +3,10 @@ import { gsap } from 'gsap'
 import styles from './RevealBlob.module.css'
 
 interface Props {
-  /** URL of the image revealed under the cursor */
   src: string
-  /** starts listening and drawing only when true */
   active: boolean
 }
 
-/*
- * Liquid blob reveal — adapted from the Marlon Mello site (wa-labs-org/marlon-mello).
- * A mask lives in a ping-pong texture that decays each frame; a star-shaped stamp at
- * the cursor feeds it. The image shows where the mask is above a hard threshold,
- * giving the blob its liquid shape. Plain WebGL2, no dependencies beyond gsap.ticker.
- */
 const DURATION = 2.5
 const RADIUS = 0.31
 const RIM = 3
@@ -31,7 +23,6 @@ function preloadReveal(src: string) {
       const pic = new Image()
       pic.crossOrigin = 'anonymous'
       pic.onload = () => {
-        // rasteriza o SVG num canvas offscreen — garante compatibilidade com texImage2D
         const w = Math.min(pic.naturalWidth || 1920, 2048)
         const h = Math.min(pic.naturalHeight || 1080, 2048)
         const oc = document.createElement('canvas')
@@ -41,7 +32,11 @@ function preloadReveal(src: string) {
         ctx.drawImage(pic, 0, 0, w, h)
         resolve(oc)
       }
-      pic.onerror = () => { pics.delete(src); reject() }
+      pic.onerror = () => {
+        console.warn('[RevealBlob] failed to load image:', src)
+        pics.delete(src)
+        reject()
+      }
       pic.src = src
     })
     pics.set(src, p)
@@ -71,35 +66,49 @@ void main(){
 const COMPOSITE = `#version 300 es
 precision highp float;
 in vec2 vUv; out vec4 o;
-uniform sampler2D mask, img; uniform float aspect, rim; uniform vec2 px;
-const vec3 ACCENT = vec3(.667, .812, .325);                            // moegi #aacf53
+uniform sampler2D mask, img; uniform float aspect, rim, hasImg; uniform vec2 px;
+const vec3 ACCENT = vec3(.667, .812, .325);
+const vec3 FALLBACK = vec3(.667, .812, .325);
 void main(){
   float m = texture(mask, vUv).r;
   float k = smoothstep(.01, .02, m);
+  if (k <= 0.0) { o = vec4(0.0); return; }
   float gx = texture(mask, vUv + vec2(px.x * 2., 0.)).r - texture(mask, vUv - vec2(px.x * 2., 0.)).r;
   float gy = texture(mask, vUv + vec2(0., px.y * 2.)).r - texture(mask, vUv - vec2(0., px.y * 2.)).r;
   float d = (m - .015) / max(length(vec2(gx, gy)) * .25, 1e-5);
   float edge = (1. - smoothstep(rim - 1., rim + .5, d))
              * (1. - smoothstep(.035, .06, m));
   vec2 iuv = vec2(vUv.x, 1. - vUv.y);
-  vec3 c = mix(texture(img, iuv).rgb, ACCENT, edge);
-  float a = k;
-  o = vec4(c * a, a);
+  vec3 imgColor = hasImg > .5 ? texture(img, iuv).rgb : FALLBACK;
+  vec3 c = mix(imgColor, ACCENT, edge);
+  o = vec4(c * k, k);
 }`
 
-function createProgram(gl: WebGL2RenderingContext, frag: string) {
-  const sh = (type: number, src: string) => {
-    const s = gl.createShader(type)!
-    gl.shaderSource(s, src)
-    gl.compileShader(s)
-    return s
+function compileShader(gl: WebGL2RenderingContext, type: number, src: string) {
+  const s = gl.createShader(type)!
+  gl.shaderSource(s, src)
+  gl.compileShader(s)
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    console.warn('[RevealBlob] shader compile error:', gl.getShaderInfoLog(s))
+    gl.deleteShader(s)
+    return null
   }
+  return s
+}
+
+function createProgram(gl: WebGL2RenderingContext, frag: string) {
+  const vs = compileShader(gl, gl.VERTEX_SHADER, VERT)
+  const fs = compileShader(gl, gl.FRAGMENT_SHADER, frag)
+  if (!vs || !fs) return null
   const p = gl.createProgram()!
-  gl.attachShader(p, sh(gl.VERTEX_SHADER, VERT))
-  gl.attachShader(p, sh(gl.FRAGMENT_SHADER, frag))
+  gl.attachShader(p, vs)
+  gl.attachShader(p, fs)
   gl.bindAttribLocation(p, 0, 'p')
   gl.linkProgram(p)
-  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p) ?? 'link')
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+    console.warn('[RevealBlob] program link error:', gl.getProgramInfoLog(p))
+    return null
+  }
   const u = (name: string) => gl.getUniformLocation(p, name)
   return { p, u }
 }
@@ -125,15 +134,15 @@ export function RevealBlob({ src, active }: Props) {
     const cv = canvas.current
     if (!active || !cv) return
     const gl = cv.getContext('webgl2', { premultipliedAlpha: true, antialias: false, alpha: true })
-    if (!gl) return
+    if (!gl) { console.warn('[RevealBlob] no WebGL2'); return }
 
-    let maskProg: ReturnType<typeof createProgram>, compProg: ReturnType<typeof createProgram>
-    try {
-      maskProg = createProgram(gl, MASK)
-      compProg = createProgram(gl, COMPOSITE)
-    } catch {
-      return
-    }
+    const maskProg = createProgram(gl, MASK)
+    const compProg = createProgram(gl, COMPOSITE)
+    if (!maskProg || !compProg) return
+
+    gl.enable(gl.BLEND)
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+
     const float = !!gl.getExtension('EXT_color_buffer_float')
     const quad = gl.createBuffer()
     gl.bindBuffer(gl.ARRAY_BUFFER, quad)
@@ -202,7 +211,9 @@ export function RevealBlob({ src, active }: Props) {
     let visible = true
     const frame = (_t: number, dtMs: number) => {
       const dt = Math.min(dtMs / 1000, 0.1)
+      // mask pass
       const next = 1 - cur
+      gl.disable(gl.BLEND)
       gl.bindFramebuffer(gl.FRAMEBUFFER, fbo[next])
       gl.viewport(0, 0, mw, mh)
       gl.useProgram(maskProg.p)
@@ -218,23 +229,27 @@ export function RevealBlob({ src, active }: Props) {
       gl.uniform2f(maskProg.u('pointer'), pointer.x, pointer.y)
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
       cur = next
+
+      // composite pass
+      gl.enable(gl.BLEND)
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
       gl.bindFramebuffer(gl.FRAMEBUFFER, null)
       gl.viewport(0, 0, cv.width, cv.height)
       gl.clearColor(0, 0, 0, 0)
       gl.clear(gl.COLOR_BUFFER_BIT)
-      if (imgReady) {
-        gl.useProgram(compProg.p)
-        gl.activeTexture(gl.TEXTURE0)
-        gl.bindTexture(gl.TEXTURE_2D, tex[cur])
-        gl.uniform1i(compProg.u('mask'), 0)
-        gl.activeTexture(gl.TEXTURE1)
-        gl.bindTexture(gl.TEXTURE_2D, img)
-        gl.uniform1i(compProg.u('img'), 1)
-        gl.uniform1f(compProg.u('aspect'), cv.width / cv.height)
-        gl.uniform2f(compProg.u('px'), 1 / cv.width, 1 / cv.height)
-        gl.uniform1f(compProg.u('rim'), RIM * (cv.width / Math.max(1, cv.clientWidth)))
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
-      }
+      gl.useProgram(compProg.p)
+      gl.activeTexture(gl.TEXTURE0)
+      gl.bindTexture(gl.TEXTURE_2D, tex[cur])
+      gl.uniform1i(compProg.u('mask'), 0)
+      gl.activeTexture(gl.TEXTURE1)
+      gl.bindTexture(gl.TEXTURE_2D, img)
+      gl.uniform1i(compProg.u('img'), 1)
+      gl.uniform1f(compProg.u('aspect'), cv.width / cv.height)
+      gl.uniform2f(compProg.u('px'), 1 / cv.width, 1 / cv.height)
+      gl.uniform1f(compProg.u('rim'), RIM * (cv.width / Math.max(1, cv.clientWidth)))
+      gl.uniform1f(compProg.u('hasImg'), imgReady ? 1 : 0)
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4)
+
       if (!onHero && performance.now() - lastSeen > IDLE_AFTER * 1000) sleep()
     }
     function wake() {
