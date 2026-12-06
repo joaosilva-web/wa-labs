@@ -12,7 +12,6 @@ const RADIUS = 0.31
 const RIM = 3
 const MASK_SCALE = 0.5
 const IDLE_AFTER = DURATION + 0.5
-const SPIKES = 9
 const SPIN = 0.6
 
 const pics = new Map<string, Promise<HTMLCanvasElement>>()
@@ -59,14 +58,16 @@ const MASK = `#version 300 es
 precision highp float;
 in vec2 vUv; out vec4 o;
 uniform sampler2D prev; uniform float decay, aspect, radius, on, spin; uniform vec2 pointer;
-const float SPIKES = float(${SPIKES}), TAU = 6.2831853;
 void main(){
   float r = clamp(texture(prev, vUv).r - decay, 0., 1.);
   vec2 uv = (vUv - .5) * 2. * vec2(aspect, 1.);
   vec2 v = uv - pointer * vec2(aspect, 1.);
-  float tri = 1. - abs(fract((atan(v.y, v.x) + spin) * SPIKES / TAU) * 2. - 1.);
-  float reach = radius * (.62 + .63 * pow(tri, 2.6));
-  float f = on * (1. - smoothstep(.1, 1., length(v) / reach));
+  float a = atan(v.y, v.x);
+  float wobble = .15 * sin(a * 2. + spin * 3.)
+               + .10 * sin(a * 3. - spin * 2.)
+               + .08 * sin(a * 5. + spin * 4.);
+  float reach = radius * (.85 + wobble);
+  float f = on * (1. - smoothstep(.0, 1., length(v) / reach));
   o = vec4(clamp(r + f * .1, 0., 1.), 0., 0., 1.);
 }`
 
