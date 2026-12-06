@@ -174,7 +174,7 @@ export function Hero() {
           warp={0.5}
           depth={1}
           blur={0}
-          brightness={0}
+          brightness={1}
           grain={0}
           fade={0}
           variation={16}
