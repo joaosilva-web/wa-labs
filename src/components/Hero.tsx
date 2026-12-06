@@ -8,7 +8,7 @@ import { Button } from './Button'
 import FoldText from './FoldText'
 import { HeroLayer } from './HeroLayer'
 import { HeroPill } from './HeroPill'
-import { SpiralBackground } from './SpiralBackground'
+import { LineSpiral } from './LineSpiral'
 import styles from './Hero.module.css'
 
 const alignClass = {
@@ -156,7 +156,35 @@ export function Hero() {
   return (
     <section id="top" ref={wrapperRef} className={styles.hero} data-tone="light">
       <div ref={stickyRef} className={styles.sticky} data-revealed={isDone || undefined}>
-        <SpiralBackground trackRef={stickyRef} active={spiralOn && isDone} />
+        <LineSpiral
+          colors={['#333333']}
+          lines={6}
+          layers={2}
+          twist={1}
+          speed={1}
+          spin={0.2}
+          streaks={0.85}
+          glow={0.35}
+          mouseInteraction
+          clickBurst
+          colorSpread={1}
+          colorSpeed={0.15}
+          direction="clockwise"
+          thickness={1}
+          warp={0.5}
+          depth={1}
+          blur={0}
+          brightness={1}
+          grain={0}
+          fade={0}
+          variation={16}
+          opacity={1}
+          intro
+          mouseStrength={1.6}
+          lightMode={false}
+          paused={!(spiralOn && isDone)}
+          className={styles.spiral}
+        />
 
         <div className={`container-wide ${styles.inner}`}>
           {/* 1. Barra de metadados */}

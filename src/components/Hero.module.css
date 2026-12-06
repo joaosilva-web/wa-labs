@@ -49,6 +49,15 @@
   --e3: clamp(0, (var(--p, 0) - 0.75) / 0.25, 1);
 }
 
+.spiral {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  /* some com o scroll: p 0 → 0.3 (--p vem do sticky da hero) */
+  opacity: calc(1 - clamp(0, var(--p, 0) / 0.3, 1));
+}
+
 .inner {
   /* acima do canvas da espiral (z-index 0) e abaixo da camada da pílula (z-index 5) */
   position: relative;
