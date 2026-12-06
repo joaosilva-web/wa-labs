@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { About } from './components/About'
 import { Contact } from './components/Contact'
 import { Faq } from './components/Faq'
@@ -14,11 +15,26 @@ import { Services } from './components/Services'
 import { LoaderProvider, useLoader } from './context/LoaderContext'
 import { useRevealAll } from './hooks/useRevealAll'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
+import { lenis } from './lenis'
 
 function Site() {
   const { isDone } = useLoader()
   useRevealAll()
   useSmoothScroll()
+
+  // Scroll para o hash da URL ao terminar o preloader (ex: /#portfolio vindo do /links)
+  useEffect(() => {
+    if (!isDone) return
+    const hash = window.location.hash
+    if (!hash) return
+    const el = document.querySelector(hash)
+    if (!el) return
+    if (lenis) {
+      lenis.scrollTo(el as HTMLElement, { offset: -80 })
+    } else {
+      el.scrollIntoView()
+    }
+  }, [isDone])
 
   return (
     <>
