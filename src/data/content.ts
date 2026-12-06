@@ -419,7 +419,7 @@ export const portfolioProjects: PortfolioProject[] = [
       'UX/UI',
       'Desenvolvimento',
     ],
-    lighthouse: { performance: 73, accessibility: 100, bestPractices: 100, seo: 100 },
+    lighthouse: { performance: 100, accessibility: 100, bestPractices: 100, seo: 100 },
   },
   {
     kanji: '衣',
