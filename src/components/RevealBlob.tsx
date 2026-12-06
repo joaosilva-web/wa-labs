@@ -23,16 +23,27 @@ const IDLE_AFTER = DURATION + 0.5
 const SPIKES = 9
 const SPIN = 0.6
 
-const pics = new Map<string, Promise<HTMLImageElement>>()
+const pics = new Map<string, Promise<HTMLCanvasElement>>()
 function preloadReveal(src: string) {
   let p = pics.get(src)
   if (!p) {
-    const pic = new Image()
-    pic.decoding = 'async'
-    pic.fetchPriority = 'low'
-    pic.src = src
-    p = pic.decode().then(() => pic)
-    p.catch(() => pics.delete(src))
+    p = new Promise<HTMLCanvasElement>((resolve, reject) => {
+      const pic = new Image()
+      pic.crossOrigin = 'anonymous'
+      pic.onload = () => {
+        // rasteriza o SVG num canvas offscreen — garante compatibilidade com texImage2D
+        const w = Math.min(pic.naturalWidth || 1920, 2048)
+        const h = Math.min(pic.naturalHeight || 1080, 2048)
+        const oc = document.createElement('canvas')
+        oc.width = w
+        oc.height = h
+        const ctx = oc.getContext('2d')!
+        ctx.drawImage(pic, 0, 0, w, h)
+        resolve(oc)
+      }
+      pic.onerror = () => { pics.delete(src); reject() }
+      pic.src = src
+    })
     pics.set(src, p)
   }
   return p
