@@ -2,13 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { useLoader } from '../context/LoaderContext'
 import { hero, type TitleSegment } from '../data/content'
 import { useClock } from '../hooks/useClock'
-import { REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery'
+import { FINE_POINTER, REDUCED_MOTION, useMediaQuery } from '../hooks/useMediaQuery'
 import { useScrollProgress } from '../hooks/useScrollProgress'
 import { Button } from './Button'
 import FoldText from './FoldText'
 import { HeroLayer } from './HeroLayer'
 import { HeroPill } from './HeroPill'
 import { LineSpiral } from './LineSpiral'
+import { RevealBlob } from './RevealBlob'
 import styles from './Hero.module.css'
 
 const alignClass = {
@@ -65,6 +66,8 @@ export function Hero() {
   /** Topo da pílula em repouso, relativo ao sticky (px): diz quando a camada verde chega no header. */
   const pillTopRef = useRef(Infinity)
   const reduced = useMediaQuery(REDUCED_MOTION)
+  const finePointer = useMediaQuery(FINE_POINTER)
+  const canReveal = !reduced && finePointer
   const pinned = !reduced
 
   // Espiral: para de desenhar quando o fade-out termina (muda só ao cruzar p = 0.3)
@@ -185,6 +188,15 @@ export function Hero() {
           paused={!(spiralOn && isDone)}
           className={styles.spiral}
         />
+
+        {canReveal && (
+          <div className={styles.reveal}>
+            <RevealBlob
+              src="/wa-labs-background-paisagem.svg"
+              active={isDone}
+            />
+          </div>
+        )}
 
         <div className={`container-wide ${styles.inner}`}>
           {/* 1. Barra de metadados */}
