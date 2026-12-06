@@ -157,24 +157,24 @@ export function Hero() {
     <section id="top" ref={wrapperRef} className={styles.hero} data-tone="light">
       <div ref={stickyRef} className={styles.sticky} data-revealed={isDone || undefined}>
         <LineSpiral
-          colors={['#333333']}
+          colors={['#aacf53', '#2A7F62']}
           lines={6}
           layers={2}
           twist={1}
           speed={1}
           spin={0.2}
           streaks={0.85}
-          glow={0.35}
+          glow={0.5}
           mouseInteraction
           clickBurst
-          colorSpread={1}
+          colorSpread={1.2}
           colorSpeed={0.15}
           direction="clockwise"
           thickness={1}
           warp={0.5}
           depth={1}
           blur={0}
-          brightness={1}
+          brightness={1.3}
           grain={0}
           fade={0}
           variation={16}
