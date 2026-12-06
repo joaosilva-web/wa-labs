@@ -70,6 +70,11 @@
     box-shadow: 0 40px 80px -20px rgb(0 0 0 / 0.65);
     border-color: color-mix(in srgb, var(--color-inverse-text) 28%, transparent);
   }
+
+  /* Ziguezague: cards pares espelham a capa para a direita */
+  .item:nth-child(even) .cover {
+    order: 2;
+  }
 }
 
 /* ---------- coluna da capa ---------- */
@@ -513,6 +518,7 @@
   .cover {
     min-height: unset;
     aspect-ratio: 16 / 9;
+    order: unset; /* cancela o ziguezague — capa sempre no topo */
   }
 
   .cardInner {
