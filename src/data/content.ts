@@ -460,7 +460,7 @@ export const portfolioProjects: PortfolioProject[] = [
 ]
 
 const _whatsapp = 'https://wa.me/5545999505463'
-const _email = 'contato@walabs.dev' // TODO: trocar pelo e-mail real
+const _email = 'contato@walabs.com.br'
 
 export const contact = {
   label: 'Contato',
