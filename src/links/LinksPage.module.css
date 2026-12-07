@@ -28,6 +28,15 @@
   padding: var(--space-8) var(--space-6);
 }
 
+/* ── espiral + reveal ── */
+.spiral,
+.reveal {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
 /* ── marca d'água ── */
 /* font-size é a referência de tamanho para WaMark size="1em" dentro do span */
 .watermark {
