@@ -1,7 +1,8 @@
 import { useRef, type CSSProperties } from 'react'
 import { links } from '../data/content'
 import { Button } from '../components/Button'
-import { SpiralBackground } from '../components/SpiralBackground'
+import { LineSpiral } from '../components/LineSpiral'
+import { RevealBlob } from '../components/RevealBlob'
 import { WaMark } from '../components/WaMark'
 import styles from './LinksPage.module.css'
 
@@ -11,7 +12,41 @@ export function LinksPage() {
 
   return (
     <main ref={pageRef} className={styles.page}>
-      <SpiralBackground trackRef={pageRef} />
+      <LineSpiral
+        colors={['#333333']}
+        lines={6}
+        layers={2}
+        twist={1}
+        speed={1}
+        spin={0.2}
+        streaks={0.85}
+        glow={0}
+        mouseInteraction
+        clickBurst
+        colorSpread={1}
+        colorSpeed={0.15}
+        direction="clockwise"
+        thickness={1.4}
+        warp={0.5}
+        depth={1}
+        blur={0}
+        brightness={1}
+        grain={0}
+        fade={0}
+        variation={16}
+        opacity={1}
+        intro
+        mouseStrength={1.6}
+        lightMode
+        className={styles.spiral}
+      />
+
+      <div className={styles.reveal}>
+        <RevealBlob
+          src="/wa-labs-background-paisagem.svg"
+          active
+        />
+      </div>
 
       {/* marca d'água — usa font-size do .watermark como referência de tamanho */}
       <span className={styles.watermark} aria-hidden="true">
