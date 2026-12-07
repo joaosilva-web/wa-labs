@@ -373,6 +373,8 @@ export type PortfolioProject = {
   year: number
   /** Caminho relativo (ex: '/images/portfolio/projeto.jpg'). Sem src: placeholder com kanji. */
   image?: string
+  /** Vídeo de capa (substitui image). Avança conforme o scroll. */
+  video?: string
   palette: PortfolioPalette[]
   typography: PortfolioFont[]
   scope: string[]
@@ -401,6 +403,7 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://marlon-mello.vercel.app/',
     year: 2026,
     image: '/images/portfolio/capa-marlon-mello.png',
+    video: '/images/portfolio/MarlonMello-fileiras-loop (1).mp4',
     palette: [
       { hex: '#0E0E0E', name: 'Tinta' },
       { hex: '#FF4D1A', name: 'Sangue' },
@@ -433,6 +436,7 @@ export const portfolioProjects: PortfolioProject[] = [
     href: 'https://andreia-ribeiro-xi.vercel.app/',
     year: 2025,
     image: '/images/portfolio/capa-andreia-ribeiro.png',
+    video: '/images/portfolio/AndreiaRibeiro-fileiras-loop.mp4',
     palette: [
       { hex: '#FFFDF8', name: 'Marfim' },
       { hex: '#F9F1D8', name: 'Manteiga' },
@@ -456,7 +460,7 @@ export const portfolioProjects: PortfolioProject[] = [
 ]
 
 const _whatsapp = 'https://wa.me/5545999505463'
-const _email = 'contato@walabs.dev' // TODO: trocar pelo e-mail real
+const _email = 'contato@walabs.com.br'
 
 export const contact = {
   label: 'Contato',

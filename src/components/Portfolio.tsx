@@ -1,4 +1,4 @@
-import { type CSSProperties } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { portfolioProjects, portfolioSection as copy, sections } from '../data/content'
 import { SectionMeta } from './SectionMeta'
 import styles from './Portfolio.module.css'
@@ -13,6 +13,109 @@ const lighthouseKeys = [
   { key: 'bestPractices', label: 'Práticas' },
   { key: 'seo',           label: 'SEO' },
 ] as const
+
+const TOTAL_FRAMES = 60
+
+/** Extrai N frames do vídeo e devolve como ImageBitmap[]. */
+const frameCache = new Map<string, Promise<ImageBitmap[]>>()
+function extractFrames(src: string, count: number): Promise<ImageBitmap[]> {
+  let p = frameCache.get(src)
+  if (p) return p
+  p = new Promise<ImageBitmap[]>((resolve, reject) => {
+    const video = document.createElement('video')
+    video.muted = true
+    video.playsInline = true
+    video.preload = 'auto'
+    video.crossOrigin = 'anonymous'
+    video.src = src
+
+    video.addEventListener('error', () => reject(new Error(`video load failed: ${src}`)))
+    video.addEventListener('loadedmetadata', async () => {
+      const { duration, videoWidth: w, videoHeight: h } = video
+      if (!duration || !w || !h) { reject(new Error('no duration/size')); return }
+
+      const oc = document.createElement('canvas')
+      oc.width = w
+      oc.height = h
+      const ctx = oc.getContext('2d')!
+      const frames: ImageBitmap[] = []
+
+      for (let i = 0; i < count; i++) {
+        const time = (i / (count - 1)) * duration
+        await new Promise<void>((res) => {
+          const onSeeked = () => { video.removeEventListener('seeked', onSeeked); res() }
+          video.addEventListener('seeked', onSeeked)
+          video.currentTime = time
+        })
+        ctx.clearRect(0, 0, w, h)
+        ctx.drawImage(video, 0, 0, w, h)
+        frames.push(await createImageBitmap(oc))
+      }
+      resolve(frames)
+    })
+  })
+  p.catch(() => frameCache.delete(src))
+  frameCache.set(src, p)
+  return p
+}
+
+function ScrollVideo({ src, className }: { src: string; alt: string; className?: string }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const coverRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const cover = coverRef.current
+    if (!canvas || !cover) return
+
+    let frames: ImageBitmap[] = []
+    let alive = true
+    let lastIdx = -1
+
+    extractFrames(src, TOTAL_FRAMES).then((f) => {
+      if (!alive) return
+      frames = f
+      // dimensiona o canvas com o tamanho do primeiro frame
+      canvas.width = f[0].width
+      canvas.height = f[0].height
+      draw()
+    })
+
+    const draw = () => {
+      if (!frames.length) return
+      const rect = cover.getBoundingClientRect()
+      const vh = window.innerHeight
+      // t=0 quando o topo do cover toca o fundo da viewport
+      // t=1 quando o fundo do cover toca o topo da viewport
+      const t = Math.min(1, Math.max(0, (vh - rect.top) / (vh + rect.height)))
+      const idx = Math.min(frames.length - 1, Math.round(t * (frames.length - 1)))
+      if (idx !== lastIdx) {
+        lastIdx = idx
+        const ctx = canvas.getContext('2d')
+        if (ctx) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height)
+          ctx.drawImage(frames[idx], 0, 0)
+        }
+      }
+    }
+
+    window.addEventListener('scroll', draw, { passive: true })
+    window.addEventListener('resize', draw, { passive: true })
+    draw()
+
+    return () => {
+      alive = false
+      window.removeEventListener('scroll', draw)
+      window.removeEventListener('resize', draw)
+    }
+  }, [src])
+
+  return (
+    <div ref={coverRef} style={{ width: '100%', height: '100%' }}>
+      <canvas ref={canvasRef} className={className} />
+    </div>
+  )
+}
 
 export function Portfolio() {
   const countLabel =
@@ -58,7 +161,13 @@ export function Portfolio() {
                   data-reveal="left"
                   style={{ '--reveal-delay': `${i * 60}ms` } as CSSProperties}
                 >
-                  {project.image ? (
+                  {project.video ? (
+                    <ScrollVideo
+                      src={project.video}
+                      alt={`Prévia do projeto ${project.title}`}
+                      className={styles.coverImg}
+                    />
+                  ) : project.image ? (
                     <img
                       src={project.image}
                       alt={`Prévia do projeto ${project.title}`}
